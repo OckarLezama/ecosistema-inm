@@ -1,80 +1,81 @@
 IA-NAMI · REPORTE DE CONVERSIÓN
-Generado: 2026-11-30 09:58
-Periodo de las bases: 2024-10-01 a 2026-11-28 (789 días)
+Generado: 2026-11-30 17:36
+Periodo de las bases: 2024-10-01 a 2026-11-29 (790 días)
 
-== Ingresos  ·  DGCVM INGRESOS 2024-10-01 a 2024-12-31 entregado 2026-10-26.xlsx, DGCVM INGRESOS 2025.xlsx, DGCVM INGRESOS 2026-01-01 a 2026-11-23 entregado 2026-11-24.xlsx, DGCVM INGRESOS 24 nov 26.xlsx, DGCVM INGRESOS 25 nov 26.xlsx, DGCVM INGRESOS 26 nov 26.xlsx, DGCVM INGRESOS 27 nov 26.xlsx, DGCVM INGRESOS 28 nov 26.xlsx  ·  cargado 2026-11-30
-   1,152,476 renglones · total 105,382,812 · del 2024-10-01 al 2026-11-28
+== Ingresos  ·  DGCVM INGRESOS 2024-10-01 a 2024-12-31 entregado 2026-10-26.xlsx, DGCVM INGRESOS 2025.xlsx, DGCVM INGRESOS 2026-01-01 a 2026-11-23 entregado 2026-11-24.xlsx, DGCVM INGRESOS 24 nov 26.xlsx, DGCVM INGRESOS 25 nov 26.xlsx, DGCVM INGRESOS 26 nov 26.xlsx, DGCVM INGRESOS 27 nov 26.xlsx, DGCVM INGRESOS 28 nov 26.xlsx, DGCVM INGRESOS 29 nov 26.xlsx  ·  cargado 2026-11-30
+   1,153,809 renglones · total 105,502,879 · del 2024-10-01 al 2026-11-29
    Días sin datos: 0
    En «Otras» nacionalidades: 2,211 (0.0%)
    · 45 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: Islas Navidad, Islas Cocos, Timor-Leste, Islas Reunion, Islas Malvinas, Islas Azores, Islas Faroe, Islas Marianas….
    · Solo 44 de 180 puntos de internación tienen ubicación para dibujarse en el mapa (concentran el 97% de los ingresos). Los demás sí se cuentan en todas las cifras; solo no aparecen como punto en el mapa.
-   · [corregir] Sin datos hasta el 28 nov, último día de la base: Aeropuerto Internacional De Tampico (desde el 18 nov). Antes traían datos casi a diario; si sí hubo movimiento, falta en el archivo.
+   · [corregir] Sin datos hasta el 29 nov, último día de la base: Aeropuerto Internacional De Tampico (desde el 18 nov). Antes traían datos casi a diario; si sí hubo movimiento, falta en el archivo.
    · Encabezado «FECHA» leído como «DIA».
    · Encabezado «OR» leído como «O.R.».
 
-== Segunda revisión  ·  DGCVM SEGUNDA REVISION 25 nov 26.xlsx, DGCVM SEGUNDA REVISION 26 nov 26.xlsx, DGCVM SEGUNDA REVISION 27 nov 26.xlsx, DGCVM SEGUNDA REVISION 28 nov 26.xlsx, DGCVM SEGUNDA REVISION consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
-   40,472 renglones · total 111,484 · del 2024-10-01 al 2026-11-28
+== Segunda revisión  ·  DGCVM SEGUNDA REVISION 25 nov 26.xlsx, DGCVM SEGUNDA REVISION 26 nov 26.xlsx, DGCVM SEGUNDA REVISION 27 nov 26.xlsx, DGCVM SEGUNDA REVISION 28 nov 26.xlsx, DGCVM SEGUNDA REVISION 29 nov 26.xlsx, DGCVM SEGUNDA REVISION consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
+   40,476 renglones · total 111,489 · del 2024-10-01 al 2026-11-29
    Días sin datos: 4 → 2024-10-31, 2025-03-18, 2026-06-11, 2026-11-24
    En «Otras» nacionalidades: 2 (0.0%)
-   · 1,982 casos (1,411 renglones) vienen con nacionalidad mexicana; no se cuentan en segunda revisión ni en rechazos (igual que Control migratorio)
+   · 1,984 casos (1,412 renglones) vienen con nacionalidad mexicana; no se cuentan en segunda revisión ni en rechazos (igual que Control migratorio)
    · [corregir] «PUNTO DE INTERNACION» trae «Punto de Internación Mesa de Otay» desde el 20 nov 2026 (2 renglones) en lugar de «Punto de internación Mesa de Otay», como se escribía antes. Se cuenta como el mismo punto; pedir que se escriba igual.
 
-== Trámites  ·  DGRAM TRAMITES MIGRATORIOS 14 al 17 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 18 al 19 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 20 al 25 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 2024.xlsx, DGRAM TRAMITES MIGRATORIOS 2025.xlsx, DGRAM TRAMITES MIGRATORIOS 2026.xlsx, DGRAM TRAMITES MIGRATORIOS 26 nov 26.xlsx  ·  cargado 2026-11-28
-   998,803 renglones · total 998,803 · del 2024-10-02 al 2026-11-26
-   Días sin datos: 197 → 2024-10-01, 2024-10-13, 2024-10-19, 2024-10-20, 2024-10-26, 2024-10-27, 2024-11-02, 2024-11-03, 2024-11-10, 2024-11-24, 2024-11-30, 2024-12-01, 2024-12-08, 2024-12-15 …
-   En «Otras» nacionalidades: 39,005 (3.9%)
+== Trámites  ·  DGRAM TRAMITES MIGRATORIOS 14 al 17 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 18 al 19 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 20 al 25 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 2024.xlsx, DGRAM TRAMITES MIGRATORIOS 2025.xlsx, DGRAM TRAMITES MIGRATORIOS 2026.xlsx, DGRAM TRAMITES MIGRATORIOS 26 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 27 al 29 nov 26.xlsx  ·  cargado 2026-11-30
+   1,001,123 renglones · total 1,001,123 · del 2024-10-02 al 2026-11-29
+   Días sin datos: 195 → 2024-10-01, 2024-10-13, 2024-10-19, 2024-10-20, 2024-10-26, 2024-10-27, 2024-11-02, 2024-11-03, 2024-11-10, 2024-11-24, 2024-11-30, 2024-12-01, 2024-12-08, 2024-12-15 …
+   En «Otras» nacionalidades: 39,061 (3.9%)
    · 10 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: Islas Reunion, Timor-Leste, De las Islas Ultramarinas de Estados Unidos, Islas Marianas.
-   · 38,852 renglones son de empleadores, no de personas (se cuentan en el total, sin nacionalidad)
+   · 38,908 renglones son de empleadores, no de personas (se cuentan en el total, sin nacionalidad)
    · [corregir] Revisar el 16 nov: 342, menos de un tercio de lo normal para ese día de la semana (≈2,052). Puede faltar parte del archivo.
    · 358,011 renglones son de antes del 1 oct 2024 (el más antiguo, del 2024-01-02). No se usan: la plataforma empieza el 1 oct 2024.
    · 99 trámites no marcan ningún documento: 99 terminaron con tarjeta (se cuentan como «Tarjeta sin tipo registrado») y 0 sin tarjeta (se cuentan como «Sin expedición»).
-   · [corregir] Entre los trámites concluidos, «Tipo de resolución» dice 30,591 «En proceso» y 0 «Cancelados»; 25,654 de los «En proceso» ya dicen «Con expedición de tarjeta». Se cuentan por «Tipo de conclusión»; confirmar con el área.
+   · [corregir] Entre los trámites concluidos, «Tipo de resolución» dice 31,245 «En proceso» y 0 «Cancelados»; 26,043 de los «En proceso» ya dicen «Con expedición de tarjeta». Se cuentan por «Tipo de conclusión»; confirmar con el área.
    · Columnas nuevas que todavía no se usan: 2026-11-19 00:00:00.
 
-== Rescates  ·  DGCOR RESCATES 24 nov 26.xlsx, DGCOR RESCATES 25 nov 26.xlsx, DGCOR RESCATES 26 nov 26.xlsx, DGCOR RESCATES 27 nov 26.xlsx, DGCOR RESCATES consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-28
-   55,419 renglones · total 907,830 · del 2024-10-01 al 2026-11-27
-   Días sin datos: 1 → 2026-11-28
+== Rescates  ·  DGCOR RESCATES 24 nov 26.xlsx, DGCOR RESCATES 25 nov 26.xlsx, DGCOR RESCATES 26 nov 26.xlsx, DGCOR RESCATES 27 nov 26.xlsx, DGCOR RESCATES 28 al 29 nov 26.xlsx, DGCOR RESCATES consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
+   55,482 renglones · total 908,026 · del 2024-10-01 al 2026-11-29
+   Días sin datos: 0
    En «Otras» nacionalidades: 48 (0.0%)
    · 8 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: VENEZUELA (REPÚBLICA BOLIVARIANA DE), REPÚBLICA DE KOSOVO.
    · [corregir] 2 renglones repetidos (mismo día, O.R. y nacionalidad)
-   · 156,962 rescatados sin destino registrado (ni estación ni DIF)
+   · 156,964 rescatados sin destino registrado (ni estación ni DIF)
 
-== Presentados  ·  DGCVM PRESENTADOS 24 nov 26.xlsx, DGCVM PRESENTADOS 25 nov 26.xlsx, DGCVM PRESENTADOS 26 nov 26.xlsx, DGCVM PRESENTADOS 27 nov 26.xlsx, DGCVM PRESENTADOS 28 nov 26.xlsx, DGCVM PRESENTADOS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
-   35,503 renglones · total 155,468 · del 2024-10-01 al 2026-11-28
+== Presentados  ·  DGCVM PRESENTADOS 24 nov 26.xlsx, DGCVM PRESENTADOS 25 nov 26.xlsx, DGCVM PRESENTADOS 26 nov 26.xlsx, DGCVM PRESENTADOS 27 nov 26.xlsx, DGCVM PRESENTADOS 28 nov 26.xlsx, DGCVM PRESENTADOS 29 nov 26.xlsx, DGCVM PRESENTADOS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
+   35,532 renglones · total 155,522 · del 2024-10-01 al 2026-11-29
    Días sin datos: 1 → 2025-11-12
    En «Otras» nacionalidades: 2 (0.0%)
    · [corregir] Sin datos del 21 al 25 sep en: Estación Migratoria Janos. Antes y después sí traen; si esos días hubo movimiento, falta en el archivo.
    · [corregir] Sin datos del 4 al 16 nov en: Estación Migratoria Los Cabos. Antes y después sí traen; si esos días hubo movimiento, falta en el archivo.
    · [corregir] Revisar el 16 nov: 31, menos de un tercio de lo normal para ese día de la semana (≈110). Puede faltar parte del archivo.
 
-== Canalizados NNA  ·  DGCVM CANALIZADOS_NNA 24 nov 26.xlsx, DGCVM CANALIZADOS_NNA 25 nov 26.xlsx, DGCVM CANALIZADOS_NNA 26 nov 26.xlsx, DGCVM CANALIZADOS_NNA consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-28
-   42,348 renglones · total 42,348 · del 2024-10-01 al 2026-11-26
-   Días sin datos: 3 → 2026-10-26, 2026-11-27, 2026-11-28
+== Canalizados NNA  ·  DGCVM CANALIZADOS_NNA 24 nov 26.xlsx, DGCVM CANALIZADOS_NNA 25 nov 26.xlsx, DGCVM CANALIZADOS_NNA 26 nov 26.xlsx, DGCVM CANALIZADOS_NNA 27 al 29 nov 26.xlsx, DGCVM CANALIZADOS_NNA consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
+   42,388 renglones · total 42,388 · del 2024-10-01 al 2026-11-29
+   Días sin datos: 1 → 2026-10-26
    En «Otras» nacionalidades: 11 (0.0%)
    · 5 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: ISLAS VÍRGENES DE EE.UU..
    · [corregir] 15 renglones sin fecha de nacimiento (se cuentan en el grupo 12 a 17)
 
-== Canalizados adultos  ·  DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES 24 nov 26.xlsx, DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES 25 nov 26.xlsx, DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES 26 nov 26.xlsx, DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-28
-   27,104 renglones · total 27,104 · del 2024-10-01 al 2026-11-26
-   Días sin datos: 3 → 2026-10-26, 2026-11-27, 2026-11-28
+== Canalizados adultos  ·  DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES 24 nov 26.xlsx, DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES 25 nov 26.xlsx, DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES 26 nov 26.xlsx, DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES 27 al 29 nov 26.xlsx, DGCVM CANALIZADOS_ADULTOS ACOMPAÑANTES consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
+   27,141 renglones · total 27,141 · del 2024-10-01 al 2026-11-29
+   Días sin datos: 1 → 2026-10-26
    En «Otras» nacionalidades: 0 (0.0%)
 
-== Retornados  ·  DGCVM RETORNADOS A SU PAIS 24 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 25 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 26 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 27 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 28 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
-   6,794 renglones · total 31,243 · del 2024-10-01 al 2026-11-28
+== Retornados  ·  DGCVM RETORNADOS A SU PAIS 24 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 25 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 26 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 27 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 28 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS 29 nov 26.xlsx, DGCVM RETORNADOS A SU PAIS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-30
+   6,800 renglones · total 31,270 · del 2024-10-01 al 2026-11-29
    Días sin datos: 16 → 2024-10-13, 2024-10-20, 2024-10-27, 2024-11-02, 2024-11-04, 2024-12-01, 2024-12-08, 2024-12-15, 2024-12-25, 2025-01-01, 2025-01-02, 2025-01-03, 2025-02-23, 2025-11-16 …
    En «Otras» nacionalidades: 0 (0.0%)
 
-== Recibidos de EE. UU.  ·  DGCOR RECIBIDOS 25 nov 26.xlsx, DGCOR RECIBIDOS 26 nov 26.xlsx, DGCOR RECIBIDOS 27 nov 26.xlsx, DGCOR RECIBIDOS consolidado 2024-10-02 a 2026-11-24 entregado 2026-11-25.xlsx  ·  cargado 2026-11-28
-   3,856 renglones · total 26,123 · del 2024-10-02 al 2026-11-27
-   Días sin datos: 117 → 2024-10-01, 2024-10-08, 2024-10-10, 2024-10-12, 2024-10-13, 2024-10-19, 2024-10-26, 2024-10-27, 2024-11-03, 2024-11-05, 2024-11-10, 2024-11-24, 2024-11-30, 2024-12-01 …
+== Recibidos de EE. UU.  ·  DGCOR RECIBIDOS 25 nov 26.xlsx, DGCOR RECIBIDOS 26 nov 26.xlsx, DGCOR RECIBIDOS 27 nov 26.xlsx, DGCOR RECIBIDOS 28 al 29 nov 26.xlsx, DGCOR RECIBIDOS consolidado 2024-10-02 a 2026-11-24 entregado 2026-11-25.xlsx  ·  cargado 2026-11-30
+   3,858 renglones · total 26,123 · del 2024-10-02 al 2026-11-29
+   Días sin datos: 116 → 2024-10-01, 2024-10-08, 2024-10-10, 2024-10-12, 2024-10-13, 2024-10-19, 2024-10-26, 2024-10-27, 2024-11-03, 2024-11-05, 2024-11-10, 2024-11-24, 2024-11-30, 2024-12-01 …
    En «Otras» nacionalidades: 0 (0.0%)
    · [corregir] 3 renglones repetidos (mismo día y mismos datos: o.r., nacionalidad); se suman los dos. El más reciente, 31 ago 2026. Confirmar si es doble captura.
 
-== Repatriados  ·  DGPMV REPATRIADOS 25 nov 26.xlsx, DGPMV REPATRIADOS 26 al 28 nov 26.xlsx, DGPMV REPATRIADOS CORRECCION 2026-01-01 a 2026-11-24 entregado 2026-11-25.xlsx, DGPMV REPATRIADOS consolidado 2024-10-01 a 2026-11-24 entregado 2026-11-25.xlsx  ·  cargado 2026-11-30
-   7,958 renglones · total 394,570 · del 2024-10-01 al 2026-11-28
+== Repatriados  ·  DGPMV REPATRIADOS 25 nov 26.xlsx, DGPMV REPATRIADOS 26 al 28 nov 26.xlsx, DGPMV REPATRIADOS 28 al 29 nov 26.xlsx, DGPMV REPATRIADOS CORRECCION 2026-01-01 a 2026-11-24 entregado 2026-11-25.xlsx, DGPMV REPATRIADOS consolidado 2024-10-01 a 2026-11-24 entregado 2026-11-25.xlsx  ·  cargado 2026-11-30
+   7,972 renglones · total 394,898 · del 2024-10-01 al 2026-11-29
    Días sin datos: 0
    · [corregir] Revisar el 16 nov: 30, menos de un tercio de lo normal para ese día de la semana (≈696). Puede faltar parte del archivo.
    · DGPMV REPATRIADOS consolidado 2024-10-01 a 2026-11-24 entregado 2026-11-25.xlsx es una entrega anterior: sus 328 días del periodo que cubre DGPMV REPATRIADOS CORRECCION 2026-01-01 a 2026-11-24 entregado 2026-11-25.xlsx se tomaron de ese archivo. No se suma nada dos veces.
+   · DGPMV REPATRIADOS 28 al 29 nov 26.xlsx es una entrega anterior: sus 1 días del periodo que cubre DGPMV REPATRIADOS 26 al 28 nov 26.xlsx se tomaron de ese archivo. No se suma nada dos veces.
 
 == Documentos vigentes por estado  ·  DGRAM Extranjerios_DocVigente_Estados 2026-11-23.xlsx  ·  cargado 2026-11-25
 
@@ -84,7 +85,7 @@ Periodo de las bases: 2024-10-01 a 2026-11-28 (789 días)
 
 == Encuentros CBP  ·  CBP ENCUENTROS CORRECCION 2025-01-20 a 2026-11-23 entregado 2026-11-25.xlsx, CBP ENCUENTROS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-11-25
    10,623 renglones · total 588,063 · del 2024-10-01 al 2026-11-22
-   Días sin datos: 6 → 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28
+   Días sin datos: 7 → 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29
    · Encabezado «FECHA» leído como «DIA».
    · Encabezado «ENCUENTRO» leído como «AGENCIA».
    · CBP ENCUENTROS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx es una entrega anterior: sus 672 días del periodo que cubre CBP ENCUENTROS CORRECCION 2025-01-20 a 2026-11-23 entregado 2026-11-25.xlsx se tomaron de ese archivo. No se suma nada dos veces.
