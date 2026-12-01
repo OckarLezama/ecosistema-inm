@@ -111,6 +111,10 @@ const pil = (attr, val, ops) => '<div class="pil chica">'+ops.map(x => '<button 
 const fuente = (cl, txt) => '<span class="cv-src '+cl+'">'+txt+'</span>';
 const titular = h => '<button class="rg-hz-i '+h.cl+'"'+(h.act||'')+'><span class="rg-hz-ic">'+h.ic+'</span><span class="rg-hz-x"><span class="rg-hz-h">'+h.h+'</span><small>'+h.t+'</small></span></button>';
 const nomN = n => DIC.n[n], nomP = p => DIC.p[p], nomE = e => DIC.e[e];
+// Aeropuertos fronterizos con punto de internación terrestre (criterio de DGCVM): se marcan en las listas y llevan leyenda al consultarlos
+const PTER = new Set((CV.pter || []).map(n => DIC.p.indexOf(n)).filter(i => i>=0)), nomPL = p => PTER.has(p) ? nomP(p).replace(/ TERRESTRE$/i, '')+' (con punto terrestre)' : nomP(p);
+const leyPter = () => { if (!(Q.pto>=0 && PTER.has(Q.pto) && Q.vista==='int')) return ''; const t = tot(ING, {via:-1}), te = tot(ING, {via:1});
+  return '<p class="cv-ley"><b>'+esc(nomPL(Q.pto))+'.</b> Dentro de este aeropuerto hay un punto de internación terrestre: registra a quien entró por tierra y no se registró en el cruce o puente. Por eso sus ingresos se cuentan por vía terrestre'+(t ? ' ('+miles(te)+' de '+miles(t)+' en el periodo)' : '')+'. Criterio de DGCVM.</p>'; };
 // Barras verticales de mayor a menor con el mismo formato de Totales (nombres en varias líneas, valor encima, cuadrícula)
 function barrasV(id, l, o){
   const el = $(id), w = el.parentNode.clientWidth || 900, paso0 = (w-60)/Math.max(1,l.length), ancho = Math.max(w, 60+l.length*(w<700 ? 56 : 42)), paso = (ancho-60)/Math.max(1,l.length);
@@ -163,7 +167,7 @@ function htmlCtl(){
     '<span class="rg-chips">'+Q.nats.map((n,j) => '<span class="tag-f" style="background:'+COMP[j]+'">'+esc(nomN(n))+' <button data-cquita="n'+n+'" aria-label="Quitar">×</button></span>').join('')+
     Q.ests.map(e => '<span class="tag-f" style="background:'+OCRE+'">'+esc(nomE(e))+' <button data-cquita="e'+e+'" aria-label="Quitar">×</button></span>').join('')+
     (Q.via>=0 && Q.vista==='int' ? '<span class="tag-f" style="background:'+COLV[Q.via]+'">Vía '+esc(VIAS[Q.via].toLowerCase())+' <button data-cquita="v" aria-label="Quitar">×</button></span>' : '')+
-    (Q.pto>=0 ? '<span class="tag-f" style="background:'+VERDE+'"'+(Q.vista!=='int' ? ' title="El punto solo aplica a Ingresos"' : '')+'>'+esc(nomP(Q.pto))+(Q.vista!=='int' ? ' <small>(solo Ingresos)</small>' : '')+' <button data-cquita="p" aria-label="Quitar">×</button></span>' : '')+'</span>';
+    (Q.pto>=0 ? '<span class="tag-f" style="background:'+VERDE+'"'+(Q.vista!=='int' ? ' title="El punto solo aplica a Ingresos"' : '')+'>'+esc(nomPL(Q.pto))+(Q.vista!=='int' ? ' <small>(solo Ingresos)</small>' : '')+' <button data-cquita="p" aria-label="Quitar">×</button></span>' : '')+'</span>'+leyPter();
 }
 function buscador(){
   const items = DIC.n.map((n,i) => ({n:n, t:'Nacionalidad', v:{t:'n', i:i}})).filter(x => x.v.i!==MX)
@@ -339,7 +343,7 @@ function pintarInt(){
   pintarTr(); pintarTp();
   totales({ ch:'cv-tt', q:'cv-tt-q', pil:'cv-tt-sel', attr:'data-ctot', val:Q.tot, unidad:'ingresos', ops:[['n','Por nacionalidad'],['e','Por O.R.'],['p','Por punto']],
     dim:{ n:{ T:ING, key:i => ING.n[i], nk:MX, nom:nomN, quita:{nats:null}, sel:Q.nats },        // nk:MX: México (el último) va aparte, no en el ranking de países
-          p:{ T:ING, key:i => ING.p[i], nk:NP, nom:nomP, corto:k => nomP(k).replace(/^Aerop\. /,''), quita:{pto:-1}, sel:Q.pto>=0 ? [Q.pto] : [] },
+          p:{ T:ING, key:i => ING.p[i], nk:NP, nom:nomPL, corto:k => nomPL(k).replace(/^Aerop\. /,''), quita:{pto:-1}, sel:Q.pto>=0 ? [Q.pto] : [] },
           e:{ T:ING, key:i => ING.e[i], nk:NE, nom:nomE, corto:k => abr(nomE(k)), quita:{ests:null}, sel:Q.ests } },
     elegir:k => { if (Q.tot==='n') alternar(Q.nats, k); else if (Q.tot==='p') Q.pto = Q.pto===k ? -1 : k; else alternar(Q.ests, k); cuerpo(); } });
   if (!crucero){ pintarDisp(tn, tp, prom); pintarEmb(tn, tp, prom); pintarSem(); pintarPto(tp, prom); }
@@ -361,7 +365,7 @@ function pintarTp(){
       '<div class="cv-vl">'+[0,1,2].map(k => '<button data-cvia="'+k+'" class="'+(Q.via===k ? 'on' : '')+'" title="'+VIAS[k]+': '+miles(v[k])+'"><i class="sw" style="background:'+COLV[k]+'"></i>'+nom[k]+' <b>'+pct(v[k],TV)+'%</b> <small>'+corto(v[k])+'</small></button>').join('')+'</div>'; };
   const S = { nat:{ tit:'Nacionalidades', T:ING, key:i => ING.n[i], nk:NN, nom:nomN, attr:'data-cn', quita:{nats:null}, sel:Q.nats, n:10, sin:MX },
               or:{ tit:'Estados (O.R.)', T:ING, key:i => ING.e[i], nk:NE, nom:nomE, attr:'data-ce', quita:{ests:null}, sel:Q.ests, n:6 },
-              pto:{ tit:'Puntos de internación', T:ING, key:i => ING.p[i], nk:NP, nom:nomP, attr:'data-cpt', quita:{pto:-1}, sel:Q.pto>=0 ? [Q.pto] : [], n:6 } };
+              pto:{ tit:'Puntos de internación', T:ING, key:i => ING.p[i], nk:NP, nom:nomPL, attr:'data-cpt', quita:{pto:-1}, sel:Q.pto>=0 ? [Q.pto] : [], n:6 } };
   const orden = Q.desgI==='or' ? ['or','nat','pto'] : ['nat','or','pto'], col = Q.via>=0 ? COLV[Q.via] : '#2B2926';
   panelP({ t:'cv-tp-t', q:'cv-tp-q', body:'cv-tp', titulo:'¿Quién entra?', unidad:'ingresos'+(Q.via>=0 ? ' por vía '+VIAS[Q.via].toLowerCase() : ''), o:{}, total:o => tot(ING, o), pre:viaBar, secciones:orden.map(k => Object.assign({ col:col }, S[k])) });
   // Con nacionalidades elegidas: abrir Pulso filtrado por la primera (mapa grande, flujos y perfil)
@@ -702,7 +706,7 @@ const INFO = {
   cor:'<b>O.R. que canalizan</b>, de mayor a menor, divididas por condición de los NNA (acompañados, no acompañados o separados) o por sexo de los adultos.',
   rec:'<b>Extranjeros que EE. UU. entregó a México</b>, adultos y menores, según el reporte de las O.R. de la frontera norte (DGCOR). Es otra fuente: no se suma a los canalizados de SIRENNA.',
   tr:'<b>Ingresos</b> (extranjeros y mexicanos que regresan) por día, semana o mes, en total o por vía, nacionalidad u O.R. La franja marca el rango habitual (calculado fuera de vacaciones) y la sombra gris, las temporadas vacacionales. «Por nacionalidad» muestra solo países extranjeros.',
-  tp:'<b>Quién entra en el periodo:</b> el reparto por vía (aérea, terrestre y marítima), las 10 nacionalidades extranjeras (su % es sobre todos los ingresos, mexicanos incluidos), los estados (O.R.) y los puntos de internación con más ingresos.',
+  tp:'<b>Quién entra en el periodo:</b> el reparto por vía (aérea, terrestre y marítima), las 10 nacionalidades extranjeras (su % es sobre todos los ingresos, mexicanos incluidos), los estados (O.R.) y los puntos de internación con más ingresos. «Con punto terrestre» marca los aeropuertos fronterizos que tienen un punto de internación terrestre: registran a quien entró por tierra y no se registró en el cruce o puente, y se cuentan por vía terrestre (criterio de DGCVM).',
   ctend:'<b>Canalizados en el tiempo</b> (SIRENNA), en total o por motivo de salida, condición, nacionalidad u O.R. La línea punteada son los NNA que las O.R. reportan como canalizados al DIF tras un rescate (DGCOR): es otra fuente y no se suma.',
   tot:'<b>Ingresos por nacionalidad, O.R. o punto</b>, de mayor a menor: las 30 principales y el resto sumado en «Otras». Por O.R. y punto cuentan a todos; por nacionalidad, solo países extranjeros (los mexicanos están en el total de arriba).',
   tote:'<b>Totales por nacionalidad, O.R. o estación</b>, de mayor a menor: las 30 principales y el resto sumado en «Otras».',

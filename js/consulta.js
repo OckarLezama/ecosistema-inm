@@ -500,6 +500,10 @@ function calcular(q){
   r.listas = dimsLista(q, base).map(dim => { const tot = porDim(base, dim); return { dim:dim, nom:B.dims[dim].nom, filas:tot.map(([k,v]) => ({ k:k, nom:B.dims[dim].vals[k], v:v,
     partes:r.partes.map(pp => 0) })) }; });
   r.listas.forEach(L => { r.partes.forEach((pp,j) => { const x = porDim(Object.assign({}, base, medParte(ind, pp.p)), L.dim), m = new Map(x); L.filas.forEach(f => { f.partes[j] = m.get(f.k) || 0; }); }); });
+  // Aeropuertos fronterizos con punto de internación terrestre (criterio de DGCVM): leyenda cuando la consulta los toca
+  if (B.dims.p && B.dims.via && (CV.pter || []).length){ const pv = B.dims.p.vals, pt = new Set(CV.pter), enP = (q.filtros.p || []).some(i => pt.has(pv[i])),
+      ter = (q.partes || []).indexOf('ter')>=0 || (q.filtros.via || []).indexOf(1)>=0, enL = r.listas.some(L => L.dim==='p' && L.filas.slice(0,10).some(f => pt.has(f.nom)));
+    if (enP || ter || enL) r.avisos.push('Los aeropuertos de '+CV.pter.map(n => n.replace(/^Aerop\. /,'').replace(/ TERRESTRE$/i,'')).join(', ')+' tienen un punto de internación terrestre: registran a quien entró por tierra y no se registró en el cruce o puente, y se cuentan por vía terrestre (criterio de DGCVM).'); }
   if (r.tipo==='rank' && !r.listas.length && r.total && !B.foto) r.tipo = 'tiempo';
   if (r.tipo==='tiempo'){ r.C = cubetas(q.d0, q.d1, q.desg==='t' ? q.gran : 'auto'); r.serie = serie(base, r.C); }
   if (r.tipo==='comp'){ const dim = Object.keys(q.filtros).find(k => q.filtros[k].length>=2), otra = dimsLista(Object.assign({}, q, { desg:'' }), base).find(d => d!==dim);

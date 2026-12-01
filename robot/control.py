@@ -34,6 +34,8 @@ ALIAS_E = {norm(k): norm(v) for k, v in getattr(C, "ALIAS_ESTADO", {}).items()}
 ESTADO = {norm(e): e for e in C.ESTADOS}
 PUNTO = {norm(k): v[0] for k, v in C.PUNTOS_INTERNACION.items()}
 VIAS = {"AEREO": 0, "TERRESTRE": 1, "MARITIMOS": 2, "MARITIMO": 2}
+# Aeropuertos fronterizos con punto de internación terrestre (DGCVM, 30 nov 2026)
+AEROP_TERRESTRE = ("CIUDAD JUAREZ", "REYNOSA", "NUEVO LAREDO", "MATAMOROS", "TIJUANA", "MEXICALI")
 MOTIVOS = ["Abandono de PAM", "Retorno asistido", "Regularización", "Deportación", "Pendiente de conclusión", "Evasión", "Otro", "Fallecimiento"]
 CLASES = ["Acompañado", "No acompañado", "Separado"]
 
@@ -118,13 +120,22 @@ def main():
     E, N, P, S = Dic(), Dic(), Dic(), Dic()
     calidad = []
 
-    # Internaciones · se respeta la vía que trae la base; se avisa cuando un aeropuerto aparece como vía terrestre
+    # Internaciones · se respeta la vía que trae la base. Los aeropuertos fronterizos tienen puntos de internación
+    # terrestre (criterio de DGCVM, 30 nov 2026): registran a quien entró por tierra y no se registró en el cruce o puente.
+    # Solo se avisa si un aeropuerto que no está en esa lista aparece con vía terrestre.
     ing["vi"] = ing["TIPO"].map(lambda x: VIAS.get(norm(x), 1))
     pn = ing["PUNTO DE INTERNACION"].map(norm)
-    mal = pn.str.contains("AEROPUERTO") & ~pn.str.contains("TERRESTRE") & (ing["vi"] != 0)
+    aer = pn.str.contains("AEROPUERTO") & (ing["vi"] == 1)
+    fr = aer & pn.map(lambda s: any(c in s for c in AEROP_TERRESTRE))
+    mal = aer & ~fr
     if mal.sum():
-        calidad.append("%d personas entraron por aeropuertos registrados como vía terrestre (por confirmar con el área)." % int(ing.loc[mal, "TOTAL"].sum()))
-        lector.corregir("Ingresos", "{:,} ingresos están registrados como vía terrestre en puntos que son aeropuertos. El tablero los cuenta como terrestres, tal como vienen; el área debe confirmar la vía.".format(int(ing.loc[mal, "TOTAL"].sum())))
+        calidad.append("%d personas entraron por aeropuertos que no tienen punto terrestre y vienen como vía terrestre (por confirmar con el área)." % int(ing.loc[mal, "TOTAL"].sum()))
+        lector.corregir("Ingresos", "{:,} ingresos vienen como vía terrestre en aeropuertos que no tienen punto de internación terrestre ({}). El tablero los cuenta como terrestres, tal como vienen; el área debe confirmar la vía.".format(
+            int(ing.loc[mal, "TOTAL"].sum()), ", ".join(sorted(set(ing.loc[mal, "PUNTO DE INTERNACION"].map(punto))))))
+    pter = sorted(set(ing.loc[fr, "PUNTO DE INTERNACION"].map(punto)))
+    if pter:
+        lector.avisar("Ingresos", "{:,} ingresos por vía terrestre se registraron en puntos de internación terrestre dentro de aeropuertos fronterizos ({}). Según DGCVM, registran a quien entró por tierra y no se registró en el cruce o puente; se cuentan como vía terrestre.".format(
+            int(ing.loc[fr, "TOTAL"].sum()), ", ".join(pter)))
     g = ing.assign(d=dia(ing["DIA"]), e=ing["O.R."].map(estado), p=ing["PUNTO DE INTERNACION"].map(punto), n=ing["NACIONALIDAD"].map(nacionalidad)) \
            .groupby(["d", "e", "p", "vi", "n"], as_index=False)["TOTAL"].sum()
     ING = {"d": g["d"].tolist(), "e": [E(x) for x in g["e"]], "p": [P(x) for x in g["p"]], "vi": g["vi"].tolist(),
@@ -190,7 +201,7 @@ def main():
     out = {"inicio": ini.strftime("%Y-%m-%d"), "dias": int((fin - ini).days) + 1,
            "archivos": [f_ing, f_seg, f_pre, f_ret, f_nna, f_adu, f_res, f_rec],
            "dic": {"e": E.l, "n": N.l, "p": P.l, "s": S.l}, "vias": ["Aérea", "Terrestre", "Cruceros"],
-           "motivos": MOTIVOS, "clases": CLASES, "edades": ["0–5", "6–11", "12–17", "18 o más"], "calidad": calidad,
+           "motivos": MOTIVOS, "clases": CLASES, "edades": ["0–5", "6–11", "12–17", "18 o más"], "calidad": calidad, "pter": pter,
            "ing": ING, "seg": SEG, "pre": PRE, "ret": RET, "nna": NNA, "adu": ADU, "orr": ORR, "rec": REC}
     # último día con datos de cada tabla: cada base tiene su propio corte (Pregunta a INAMI cuenta «últimos 30 días» desde ahí)
     out["fin"] = {k: (max(T["d"]) if T["d"] else 0) for k, T in (("ing", ING), ("seg", SEG), ("pre", PRE), ("ret", RET), ("nna", NNA), ("adu", ADU), ("orr", ORR), ("rec", REC))}
