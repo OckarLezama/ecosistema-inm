@@ -18,6 +18,8 @@ const antMes = r => { const a = new Date(r[0]+'T00:00:00'); return [iso(new Date
 const FC = k => finT(C[k], C.inicio, C.fin && C.fin[k]), FP = finT(P.rep, P.inicio), FG = masD(G.inicio, G.dias-1);
 const A = C.inicio, Z = FC('orr'), NOV = mesR(10, FC('ing')), NOVr = mesR(10, FP), NOVq = mesR(10, FP, 15), NOVs = mesR(10, FC('seg')), DICg = mesR(11, FG);
 const UM = ultMes(FC('orr')), UMa = antMes(UM), DICi = mesR(11, FC('ing')), NOVi = mesR(10, FC('ing'));
+// En «noviembre contra diciembre» el periodo principal es el más reciente de los dos (cambia según hasta dónde llegan los datos)
+const [MPi, MAi] = DICi[0] > NOVi[0] ? [DICi, NOVi] : [NOVi, DICi];
 const T3 = (() => { const F = new Date(FC('nna')+'T00:00:00'); return [iso(new Date(F.getFullYear(), F.getMonth()-2, 1)), FC('nna')]; })();
 const orr = (f, col) => S(C.orr, i => enR(C.orr, C.inicio, A, Z)(i) && f(i), col);
 const REI = new Set(C.orr.e.filter((x,i) => C.orr.rei[i]>0));       // O.R. que registran reincidencia (la página limita el total a esas)
@@ -65,8 +67,8 @@ const casos = [
  ['algo sin sentido xyz', {}, { aviso:true }],
  // Fase 1: cambio entre periodos, fechas relativas y quincenas
  ['qué nacionalidad de rescatados creció más', {ind:'resc', tipo:'cambio', desg:'n', d0:UM[0], d1:UM[1]}, { total:orr(i=>enR(C.orr, C.inicio, ...UM)(i)), tA:orr(i=>enR(C.orr, C.inicio, ...UMa)(i)) }],
- ['internaciones noviembre contra diciembre', {ind:'ing', tipo:'cambio', d0:DICi[0], d1:DICi[1]}, { total:S(C.ing, i=>enR(C.ing, C.inicio, ...DICi)(i)), tA:S(C.ing, i=>enR(C.ing, C.inicio, ...NOVi)(i)) }],
- ['ingresos noviembre contra diciembre', {ind:'ing', tipo:'cambio', d0:DICi[0], d1:DICi[1]}, { total:S(C.ing, i=>enR(C.ing, C.inicio, ...DICi)(i)), tA:S(C.ing, i=>enR(C.ing, C.inicio, ...NOVi)(i)) }],
+ ['internaciones noviembre contra diciembre', {ind:'ing', tipo:'cambio', d0:MPi[0], d1:MPi[1]}, { total:S(C.ing, i=>enR(C.ing, C.inicio, ...MPi)(i)), tA:S(C.ing, i=>enR(C.ing, C.inicio, ...MAi)(i)) }],
+ ['ingresos noviembre contra diciembre', {ind:'ing', tipo:'cambio', d0:MPi[0], d1:MPi[1]}, { total:S(C.ing, i=>enR(C.ing, C.inicio, ...MPi)(i)), tA:S(C.ing, i=>enR(C.ing, C.inicio, ...MAi)(i)) }],
  ['rescatados que más bajaron por O.R.', {ind:'resc', tipo:'cambio', desg:'e'}, { total:orr(i=>enR(C.orr, C.inicio, ...UM)(i)) }],
  ['rescatados últimos 30 días', {ind:'resc', d0:masD(Z,-29), d1:Z}, { total:orr(i=>enR(C.orr, C.inicio, masD(Z,-29), Z)(i)) }],
  ['NNA canalizados en el último trimestre', {ind:'nna', d0:T3[0], d1:T3[1]}, { total:S(C.nna, enR(C.nna, C.inicio, ...T3)) }],

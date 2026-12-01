@@ -4,3 +4,6 @@ __pycache__/
 ~$*
 pruebas/capturas/
 pruebas/node_modules
+
+# Carpeta de entrada: los archivos se revisan y se mueven a DATA; no se publican tal como llegan
+_nuevos/
