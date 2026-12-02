@@ -122,7 +122,7 @@ ESTADOS = {"AGUASCALIENTES": ("Aguascalientes", "AGS"), "BAJA CALIFORNIA": ("Baj
 
 def origen(origen, rep):
     base = "Repatriados por estado de origen"
-    t, archivos = lector.leer_por_columnas(origen, {"FECHA", "CHIAPAS", "GUANAJUATO", "TOTAL"}, base)
+    t, archivos = lector.leer_por_columnas(origen, {"FECHA", "CHIAPAS", "GUANAJUATO", "TOTAL"}, base, col_dia="FECHA")   # días sueltos se suman al consolidado
     if t is None or not len(t):
         return None
     t["FECHA"] = lector.dia(t["FECHA"])

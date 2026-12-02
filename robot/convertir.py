@@ -628,6 +628,8 @@ def caravanas(tabla):
     lista, sin_ubicar = [], set()
     for _, r in t.sort_values("INICIO").iterrows():
         salida, disol = vacio(r.get("LUGAR DE SALIDA")), vacio(r.get("LUGAR DE DISOLUCION"))
+        if disol.upper() in ("ACTIVA", "EN CURSO", "EN TRANSITO", "EN TRÁNSITO", "VIGENTE"):   # la caravana sigue en marcha: no tiene lugar de disolución
+            disol = ""
         sx, dx = ubicar(salida) if salida else None, ubicar(disol) if disol else None
         sin_ubicar.update(x for x, c in ((salida, sx), (disol, dx)) if x and c is None)
         lista.append({"n": vacio(r.get("NOMBRE")) or "Sin nombre", "f": r["INICIO"].date().isoformat(),

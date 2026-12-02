@@ -363,7 +363,7 @@ def unificar(t, col, base):
         t.loc[cambia, col] = s[cambia].map(canon)
 
 
-def leer_por_columnas(origen, columnas, base, sin=frozenset()):
+def leer_por_columnas(origen, columnas, base, sin=frozenset(), col_dia="DIA"):
     """Busca en origen todos los archivos cuya primera hoja visible trae `columnas` (y ninguna de `sin`),
     junta hojas y archivos, y devuelve (tabla, [archivos])."""
     partes = []
@@ -376,7 +376,7 @@ def leer_por_columnas(origen, columnas, base, sin=frozenset()):
             partes.append((os.path.basename(ruta), t))
     if not partes:
         return None, []
-    return juntar(partes, base, origen=origen), [p[0] for p in partes]
+    return juntar(partes, base, col_dia=col_dia, origen=origen), [p[0] for p in partes]
 
 
 # ==== [3b] TRÁMITES: UN TRÁMITE, UN DOCUMENTO =======================
