@@ -228,6 +228,12 @@ PUNTOS_REPATRIACION = {'Punto de Internación El Chaparral, B.C.': ('El Chaparra
 # se anota solo para seguimiento, no va a «Corregir con el área»
 ESTACIONES_CERRADAS = {'Estación Migratoria Los Cabos', 'Estación Migratoria Janos'}
 
+# Días con cifras fuera de lo normal que el área ya confirmó como correctas: (base, día) → explicación.
+# Dejan de pedirse como corrección y quedan como nota.
+SALTOS_CONFIRMADOS = {
+    ('resc', '2026-12-02'): 'DGCOR confirmó que es correcto: evento de rescate masivo en Puebla; en Chiapas, rescates de la caravana',
+}
+
 # estación o estancia: (longitud, latitud)
 ESTACIONES = {'Estación Migratoria Tuxtla Gutiérrez': (-93.12, 16.75),
  'Estación Migratoria Tapachula': (-92.26, 14.91),

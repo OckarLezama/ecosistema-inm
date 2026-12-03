@@ -112,7 +112,7 @@ def festivos(y):
     return l
 
 
-def saltos(t):
+def saltos(t, k=None):
     d = t.groupby("DIA")["v"].sum()
     fin = d.index.max()
     d = d.reindex(pd.date_range(d.index.min(), fin), fill_value=0)
@@ -131,7 +131,10 @@ def saltos(t):
         med, v = float(pd.Series(prev).median()), float(d[dia])
         if med < 100 or v == 0:                                    # bases chicas varían mucho de un día a otro: no se revisan
             continue
-        if v >= 3 * med:
+        conf = C.SALTOS_CONFIRMADOS.get((k, f"{dia:%Y-%m-%d}"))
+        if conf and (v >= 3 * med or v <= med / 3):                # el área ya lo confirmó: nota, no corrección
+            l.append((dia, f"{SEGUIMIENTO}El {f(dia)}: {int(v):,}, {v / med:.0f} veces lo normal para ese día de la semana (≈{int(med):,}). {conf}."))
+        elif v >= 3 * med:
             l.append((dia, f"Revisar el {f(dia)}: {int(v):,}, {v / med:.0f} veces lo normal para ese día de la semana (≈{int(med):,}). Si no hubo un hecho que lo explique, puede ser doble captura."))
         elif v <= med / 3:
             l.append((dia, f"Revisar el {f(dia)}: {int(v):,}, menos de un tercio de lo normal para ese día de la semana (≈{int(med):,}). Puede faltar parte del archivo."))
@@ -154,7 +157,7 @@ def revisar(B):
             tt = t[t["aereo"] == 0] if k == "rep" else t              # los vuelos de repatriación no son diarios
             if col in tt.columns:
                 l += huecos(tt, col, nom if nom in tt.columns else col)
-        l += saltos(t)
+        l += saltos(t, k)
         if l:
             out[k] = l
     return out

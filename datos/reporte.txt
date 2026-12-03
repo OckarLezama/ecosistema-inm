@@ -1,5 +1,5 @@
 IA-NAMI · REPORTE DE CONVERSIÓN
-Generado: 2026-12-03 12:41
+Generado: 2026-12-03 13:03
 Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
 
 == Ingresos  ·  DGCVM INGRESOS 1 dic 26.xlsx, DGCVM INGRESOS 2024-10-01 a 2024-12-31 entregado 2026-10-26.xlsx, DGCVM INGRESOS 2025.xlsx, DGCVM INGRESOS 2026-01-01 a 2026-11-23 entregado 2026-11-24.xlsx, DGCVM INGRESOS 24 nov 26.xlsx, DGCVM INGRESOS 25 nov 26.xlsx, DGCVM INGRESOS 26 nov 26.xlsx, DGCVM INGRESOS 27 nov 26.xlsx, DGCVM INGRESOS 28 nov 26.xlsx, DGCVM INGRESOS 29 nov 26.xlsx, DGCVM INGRESOS 30 nov 26.xlsx  ·  cargado 2026-12-02
@@ -37,7 +37,7 @@ Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
    En «Otras» nacionalidades: 16 (0.0%)
    · 2 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: REPÚBLICA DE KOSOVO.
    · 157,010 rescatados sin destino registrado (ni estación ni DIF)
-   · [corregir] Revisar el 2 dic: 615, 4 veces lo normal para ese día de la semana (≈141). Si no hubo un hecho que lo explique, puede ser doble captura.
+   · El 2 dic: 615, 4 veces lo normal para ese día de la semana (≈141). DGCOR confirmó que es correcto: evento de rescate masivo en Puebla; en Chiapas, rescates de la caravana.
 
 == Presentados  ·  DGCVM PRESENTADOS 1 dic 26.xlsx, DGCVM PRESENTADOS 24 nov 26.xlsx, DGCVM PRESENTADOS 25 nov 26.xlsx, DGCVM PRESENTADOS 26 nov 26.xlsx, DGCVM PRESENTADOS 27 nov 26.xlsx, DGCVM PRESENTADOS 28 nov 26.xlsx, DGCVM PRESENTADOS 29 nov 26.xlsx, DGCVM PRESENTADOS 30 nov 26.xlsx, DGCVM PRESENTADOS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-12-02
    35,638 renglones · total 155,925 · del 2024-10-01 al 2026-12-01
