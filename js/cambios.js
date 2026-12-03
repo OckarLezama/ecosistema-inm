@@ -192,7 +192,8 @@ const isoHoy = () => { const d = new Date(); return d.getFullYear()+'-'+String(d
 const eventos = R => R.ev.length ? '<div class="cmb-ev"><b>En el periodo</b>'+R.ev.slice(0,4).map(e => '<span><b>'+esc(dia(e.f))+'</b> · '+esc(e.t)+' <small>'+esc(e.s)+'</small></span>').join('')+'</div>' : '';
 // En la ficha caben dos frases por indicador: primero las de prioridad 1, en el orden en que se escribieron
 const dos = l => { const k = l.map((p,i) => [p,i]).sort((a,b) => a[0][1]-b[0][1] || a[1]-b[1]).slice(0,2).sort((a,b) => a[1]-b[1]); return k.map(x => x[0][0]).join(' '); };
-function hoja(R, fmt){
+function hoja(R, fmt, modo){
+  if (modo==='r') return { html:resumen(R, fmt), ch:[] };
   if (fmt==='v') return { html:hojaV(R), ch:[] };
   const cab = R.ctx.aa ? '<span>Cambio contra '+esc(R.ctx.cmpTxt)+'</span>' : '<span>Cambio contra '+esc(R.ctx.cmpTxt)+'</span><span>El mismo cambio hace un año</span>';
   let h = '<div class="cmb-t'+(R.ctx.aa ? ' aa' : '')+'"><div class="cmb-hd"><span>Indicador</span><span>'+(R.ctx.sem ? 'Las dos semanas, día por día' : 'Día por día')+'</span>'+cab+'<span>Lectura</span></div>';
@@ -214,6 +215,29 @@ function hojaV(R){
   if (A.length && B.length) h += '<p class="cmb-ca"><b>Como cada año:</b> '+B.map(r => esc(r.c.nom)+' '+pc(r.ch)).join(', ').replace(/, ([^,]*)$/, ' y $1')+'.</p>';
   const car = R.ev.filter(e => /^Caravana/.test(e.t)); if (car.length) h += '<p class="cmb-mas"><b>'+car.length+(car.length>1 ? ' caravanas' : ' caravana')+':</b> '+car.map(e => esc(dia(e.f))+' ('+esc(e.t.replace('Caravana ',''))+(/activa/.test(e.s) ? ', activa' : ', disuelta')+')').join(' y ')+'.</p>';
   return '<article class="cq-hoja fv t-cambios">'+cabeza(R, 'v')+h+'</div>'+pie(R)+'</article>';
+}
+// Resumen: una tarjeta por indicador (horizontal) o una fila con su lectura breve (vertical)
+const GC = { a:'#C4605A', b:'#CFC08A', e:'#A39E91' };
+const icono = k => { const e = document.querySelector('.kc[data-k="'+k+'"] .kc-ic'); return e ? e.innerHTML : ''; };
+const breve = r => { if (r.chico) return 'Cifras menores a 30: el cambio no se interpreta.';
+  const c = r.lect.find(p => /lugar|composición|concentra/.test(p[0])), t = c ? c[0] : ((r.lect.find(p => p[1]===1) || r.lect[0] || [''])[0]), i = t.indexOf('. <b>');
+  return i>0 ? t.slice(0, i+1) : t; };
+const alDia = r => pdia(r.ref/r.dR)+' → <b>'+pdia(r.cur/r.dC)+'</b> al día';
+const colPc = r => r.gr==='e' || r.ch<0 ? '#5C5952' : r.col;
+function resumen(R, fmt){
+  const aa = R.ctx.aa, F = R.filas, nomG = g => aa && g==='a' ? 'Cambian' : GRUPO[g][0];
+  if (fmt!=='v'){ const n = F.length, col = n<=5 ? n : Math.ceil(n/2), doble = n>5 && n%2;   // sin huecos: con número impar, la primera tarjeta ocupa dos filas
+    let h = '<div class="rs-g" style="grid-template-columns:repeat('+col+',minmax(0,1fr))">'+F.map((r,i) => '<div class="rs-k'+(i===0 && doble ? ' dbl' : '')+'" style="--gc:'+GC[r.gr]+'"><div class="rs-top"><span class="rs-ic">'+icono(r.k)+'</span><span class="rs-n">'+esc(r.c.nom)+'</span></div>'+
+      '<div class="rs-v" style="color:'+colPc(r)+'">'+pc(r.ch)+'</div><div class="rs-s">'+alDia(r)+'</div>'+tag(r)+'<div class="rs-q">'+breve(r)+'</div>'+
+      (aa ? '' : '<div class="rs-y"><span>Hace un año</span><b>'+pc(r.y)+'</b></div>')+'</div>').join('')+'</div>';
+    h += '<div class="rs-gl">'+['a','b','e'].filter(g => R.n[g]).map(g => '<span><i style="background:'+GC[g]+'"></i>'+nomG(g).toLowerCase()+'</span>').join('')+
+      '<span>Cifra grande: cambio contra '+esc(R.ctx.cmpTxt)+(aa ? '' : ' · «Hace un año»: el mismo cambio en las mismas fechas del año pasado')+'</span></div>';
+    return '<article class="cq-hoja fh t-cambios t-res">'+cabeza(R, 'h')+h+pie(R)+'</article>'; }
+  let h = '<div class="rv'+(aa ? ' aa' : '')+'"><div class="rv-l"><span></span><span>Contra '+esc(R.ctx.cmpTxt)+'</span>'+(aa ? '' : '<span>Hace un año</span>')+'</div>';
+  ['a','b','e'].forEach(g => { const l = F.filter(r => r.gr===g); if (!l.length) return; h += '<div class="rv-g">'+nomG(g)+'</div>';
+    l.forEach(r => { h += '<div class="rv-r" style="--gc:'+GC[g]+'"><div class="rv-n">'+esc(r.c.nom)+'<small>'+alDia(r)+'</small></div><div class="rv-v" style="color:'+colPc(r)+'">'+pc(r.ch)+'</div>'+
+      (aa ? '' : '<div class="rv-y">'+pc(r.y)+'</div>')+'<p class="rv-a">'+tag(r)+' '+breve(r)+'</p></div>'; }); });
+  return '<article class="cq-hoja fv t-cambios t-res">'+cabeza(R, 'v')+h+'</div>'+pie(R)+'</article>';
 }
 function bullets(R){ const b = x => '<b>'+x+'</b>', l = [R.sub];
   R.filas.filter(r => r.gr==='a').forEach(r => l.push(b(esc(r.c.nom)+' '+(r.ch>0 ? '▲ ' : '▼ ')+pc(r.ch).replace(/^[+−]/,''))+' contra '+esc(R.ctx.cmpTxt)+(R.ctx.aa || r.y==null ? '' : '; hace un año, en estas fechas, '+pc(r.y))+'. '+dos(r.lect)));

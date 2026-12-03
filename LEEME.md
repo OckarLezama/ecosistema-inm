@@ -150,7 +150,7 @@ El menú «Procesos» agrupa las vistas por lo que hace el INM, no por direcció
 
 ## Análisis de lo que cambió
 
-Ícono de gráfica junto al título «Lo que cambió» (Pulso). Abre la ventana de Pregunta a INAMI, con los mismos botones (Ficha/Bullets, Horizontal/Vertical, PDF, Imagen, Copiar, Compartir); empieza en horizontal. Código: `js/cambios.js` (cálculo y presentación) y unos ganchos en `js/consulta.js` (tipo «cambios»); el contexto lo arma `ctxCambios()` en `js/app.js`.
+Ícono de gráfica junto al título «Lo que cambió» (Pulso). Abre la ventana de Pregunta a INAMI, con los mismos botones (Horizontal/Vertical, PDF, Imagen, Copiar, Compartir); empieza en «Análisis» horizontal. Tres modos: **Análisis** (tabla con día por día y lectura de cada indicador), **Resumen** (horizontal: una tarjeta por indicador con %, al día, dictamen, quién se lleva el cambio y hace un año; vertical: los 10 indicadores en filas con su lectura breve) y **Bullets**. Resumen solo aparece en este análisis; en Pregunta a INAMI el botón sigue siendo «Ficha». Código: `js/cambios.js` (cálculo y presentación) y unos ganchos en `js/consulta.js` (tipo «cambios»); el contexto lo arma `ctxCambios()` en `js/app.js`.
 
 - Mismas ventanas que los avisos de «Lo que cambió»: cada indicador hasta su último día con datos, contra lo elegido en «Comparar con» (semana anterior, 30 días, 3 meses o el mismo periodo del año pasado en Año y Personalizado), y como referencia las mismas fechas de hace un año (364 días antes, mismo día de la semana).
 - Grupos: «Cambian de verdad», «Lo de cada año» (hace un año cambió en el mismo sentido y al menos la mitad, la misma regla del Pulso) y «Sin cambio» (menos de 6% o cifras menores a 30).

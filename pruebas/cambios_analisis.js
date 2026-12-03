@@ -16,9 +16,13 @@ const CASOS = ['per=shein&cmp=30', 'per=shein&cmp=sem', 'per=shein&cmp=90', 'per
     const r = await p.evaluate(() => { const h = document.querySelector('#cq-hw .cq-hoja'), filas = h.querySelectorAll('.cmb-r');
       return { tit:h.querySelector('.cq-tit').innerText, n:filas.length, sin:[...filas].filter(f => !f.querySelector('.cmb-tag')).length, over:h.scrollHeight-h.clientHeight, boton:document.querySelector('#cq-ir span').textContent }; });
     const v = await (async () => { await p.click('[data-cqfmt="v"]'); await p.waitForTimeout(250); const o = await p.evaluate(() => { const h = document.querySelector('#cq-hw .cq-hoja'); return h.scrollHeight-h.clientHeight; }); await p.click('[data-cqfmt="h"]'); return o; })();
+    const rs = await (async () => { await p.click('[data-cqmodo="r"]'); await p.waitForTimeout(250); const o = [];   // Resumen: tarjetas y vertical sin desbordar ni cortar texto
+      for (const f of ['h','v']){ await p.click('[data-cqfmt="'+f+'"]'); await p.waitForTimeout(200); o.push(await p.evaluate(() => { const h = document.querySelector('#cq-hw .cq-hoja'), k = h.querySelectorAll('.rs-k,.rv-r');
+        return Math.max(h.scrollHeight-h.clientHeight, ...[...k].map(x => x.scrollHeight-x.clientHeight)) + (k.length ? 0 : 99); })); }
+      await p.click('[data-cqfmt="h"]'); await p.click('[data-cqmodo="f"]'); return Math.max(...o); })();
     await p.click('[data-cqmodo="b"]'); await p.waitForTimeout(250); const bul = await p.evaluate(() => document.querySelectorAll('#cq-hw .cq-bul li').length); await p.click('[data-cqmodo="f"]');
-    const ok = r.n>=5 && !r.sin && r.over<=2 && v<=2 && bul>=2 && r.boton==='Volver al tablero'; if (!ok) mal++;
-    console.log((ok ? 'bien  ' : 'MAL   ')+c.padEnd(42)+r.n+' indicadores · '+r.tit);
+    const ok = r.n>=5 && !r.sin && r.over<=2 && v<=2 && rs<=2 && bul>=2 && r.boton==='Volver al tablero'; if (!ok) mal++;
+    console.log((ok ? 'bien  ' : 'MAL   ')+c.padEnd(42)+r.n+' indicadores · resumen '+(rs<=2 ? 'ok' : 'desborda '+rs)+' · '+r.tit);
     await p.keyboard.press('Escape'); }
   // Las cifras de la ficha son las del Pulso: Rescatados de los últimos 30 días contra los 30 anteriores
   await p.goto('file://'+dir+'/index.html?per=shein&cmp=30'); await p.waitForTimeout(1800);
@@ -31,6 +35,7 @@ const CASOS = ['per=shein&cmp=30', 'per=shein&cmp=sem', 'per=shein&cmp=90', 'per
   const baja = async (acc, ruta) => { const [d] = await Promise.all([p.waitForEvent('download', {timeout:60000}), p.click('[data-cqacc="'+acc+'"]')]); await d.saveAs(ruta); return fs.statSync(ruta).size; };
   const t = [await baja('img', __dirname+'/capturas/cmb-h.png'), await baja('pdf', __dirname+'/capturas/cmb-h.pdf')];
   await p.click('[data-cqfmt="v"]'); await p.waitForTimeout(200); t.push(await baja('img', __dirname+'/capturas/cmb-v.png'));
+  await p.click('[data-cqmodo="r"]'); await p.waitForTimeout(200); t.push(await baja('img', __dirname+'/capturas/cmb-res-v.png')); await p.click('[data-cqfmt="h"]'); await p.waitForTimeout(200); t.push(await baja('img', __dirname+'/capturas/cmb-res-h.png')); await p.click('[data-cqmodo="f"]');
   if (t.some(x => x<20000)) mal++; console.log('descargas', JSON.stringify(t));
   // Celular
   const m = await b.newPage({viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true}); m.on('pageerror',e=>errs.push(e.message));
