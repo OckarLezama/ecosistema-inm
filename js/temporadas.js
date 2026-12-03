@@ -291,3 +291,10 @@ window.IANAMI_FECHAS = function(conEU){ const T = window.IANAMI_TEMPORADAS || {}
   if (conEU) for (let y=2017; y<=2032; y++){ const nov = new Date(y, 10, 1), d = 1 + ((4 - nov.getDay() + 7) % 7) + 21;   // cuarto jueves de noviembre
     o.push([y+'-11-'+String(d).padStart(2, '0'), y+'-11-'+String(d).padStart(2, '0'), 'Acción de Gracias (EE. UU.)', 'eu', '']); }
   return o.sort((a, b) => a[0]<b[0] ? -1 : 1); };
+// Días de descanso obligatorio (Ley Federal del Trabajo, art. 74). Solo los usa el análisis de «Lo que cambió», para avisar
+// cuando una semana comparada incluye uno; no se dibujan en las gráficas. Fuente: https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf
+window.IANAMI_FESTIVOS = function(y){ const p = n => String(n).padStart(2, '0'), lunes = (m, k) => { const d1 = new Date(y, m-1, 1), d = 1 + ((8 - d1.getDay()) % 7) + 7*(k-1); return y+'-'+p(m)+'-'+p(d); };
+  const l = [[y+'-01-01', 'Año Nuevo'], [lunes(2,1), 'Día de la Constitución'], [lunes(3,3), 'natalicio de Benito Juárez'], [y+'-05-01', 'Día del Trabajo'],
+    [y+'-09-16', 'Día de la Independencia'], [lunes(11,3), 'Día de la Revolución'], [y+'-12-25', 'Navidad']];
+  if ((y-2024)%6===0) l.push([y+'-10-01', 'transmisión del Poder Ejecutivo Federal']);
+  return l; };

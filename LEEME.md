@@ -148,6 +148,17 @@ El menú «Procesos» agrupa las vistas por lo que hace el INM, no por direcció
 - **Compartir la ficha:** en celular y tableta, la imagen se prepara en cuanto sale el resultado y al tocar Compartir abre el menú del teléfono con la imagen adjunta (el botón se ve atenuado mientras se prepara). En computadora abre WhatsApp Web y descarga la imagen para adjuntarla.
 - **Ficha de caravanas:** las caravanas son eventos, no un conteo, así que tienen ficha propia (horizontal, vertical y bullets): cuántas y cada cuántos días salen, personas estimadas al salir, la más reciente (con los días que lleva) y la más grande, un hallazgo que se elige solo (salida nueva, la más reciente es la más grande, días desde la anterior o ritmo), el mapa del recorrido y la lista con línea de tiempo. El mapa dibuja la **ruta probable por la carretera costera** de la salida al lugar de llegada reportado (la base no trae los puntos de paso); en rojo las de la consulta y en gris punteado las demás desde oct 2024; solo el destino más lejano lleva etiqueta. Si en el periodo no salió ninguna, la ficha muestra todas desde oct 2024, la anterior y la siguiente, y cuántos días pasaron entre ellas. No se compara contra otros años. Prueba: `pruebas/pregunta_caravanas.js`.
 
+## Análisis de lo que cambió
+
+Ícono de gráfica junto al título «Lo que cambió» (Pulso). Abre la ventana de Pregunta a INAMI, con los mismos botones (Ficha/Bullets, Horizontal/Vertical, PDF, Imagen, Copiar, Compartir); empieza en horizontal. Código: `js/cambios.js` (cálculo y presentación) y unos ganchos en `js/consulta.js` (tipo «cambios»); el contexto lo arma `ctxCambios()` en `js/app.js`.
+
+- Mismas ventanas que los avisos de «Lo que cambió»: cada indicador hasta su último día con datos, contra lo elegido en «Comparar con» (semana anterior, 30 días, 3 meses o el mismo periodo del año pasado en Año y Personalizado), y como referencia las mismas fechas de hace un año (364 días antes, mismo día de la semana).
+- Grupos: «Cambian de verdad», «Lo de cada año» (hace un año cambió en el mismo sentido y al menos la mitad, la misma regla del Pulso) y «Sin cambio» (menos de 6% o cifras menores a 30).
+- Dictamen por indicador: comportamiento normal, se mantiene en su media, dar seguimiento, revisar con el área (con la Dirección) o posible contexto externo (evento de `js/contexto.js` del país que concentra el cambio, con su fuente).
+- Lectura: volumen contra el mismo periodo del año pasado, quién encabeza (nacionalidad; tipo de trámite en Trámites; punto en Repatriados) y si cambió frente a hace un año, y quién concentra el cambio (solo si es la mitad o más). Temporadas y días de descanso obligatorio (`IANAMI_FESTIVOS` en `js/temporadas.js`, LFT art. 74) solo se mencionan cuando tocan un periodo y no el otro. No da causas.
+- Notas al pie (bases con menos días, sin año anterior, festivos); fuentes solo Direcciones y CBP (SIRENNA se reporta como DGCVM).
+- Prueba: `pruebas/cambios_analisis.js` (11 combinaciones de periodo, comparación y filtro; formatos; descargas; celular; que la cifra cuadre con la tarjeta del Pulso).
+
 ## Glosario (un nombre por cifra)
 
 | Nombre | Qué cuenta | Dónde aparece |

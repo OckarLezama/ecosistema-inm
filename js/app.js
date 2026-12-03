@@ -1242,9 +1242,38 @@ function pintarDocs(){
 function pintarAnalisis(){
   const F = filtro(); AVISOS = analizar(F).filter(a => !S.ind || a.k===S.ind || (a.t==='car' && S.ind==='resc'));   // con un indicador elegido, solo sus cambios
   const quien = (S.ind ? IND[S.ind].n+' · ' : '')+(nombreFiltro() || 'todo el país');
-  $('analisis').innerHTML = '<h2><span>Lo que cambió</span>'+infoP('Cambios recientes que conviene atender: indicadores que subieron o bajaron más de lo normal, nacionalidades o estados que se movieron y caravanas. La comparación es contra el periodo de «Comparar con». No aparece lo que es de temporada: si hace un año en estas mismas fechas pasó lo mismo, no es noticia. Solo aparece cuando el periodo llega a hoy.')+(AVISOS.length ? '<small class="av-n">'+AVISOS.length+' hallazgos</small>' : '')+'</h2><span class="mini">'+esc(quien)+' · '+textoCmp()+'</span>'+
+  $('analisis').innerHTML = '<h2><span>Lo que cambió</span><button type="button" class="rg-an" data-analizar aria-label="Analizar lo que cambió" data-ayuda="<b>Analizar lo que cambió</b><br>Arma el análisis completo: qué subió y bajó, si es lo de cada año, quién lo explica, notas y fuentes. Se descarga o comparte en horizontal, vertical o bullets."><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>'+infoP('Cambios recientes que conviene atender: indicadores que subieron o bajaron más de lo normal, nacionalidades o estados que se movieron y caravanas. La comparación es contra el periodo de «Comparar con». No aparece lo que es de temporada: si hace un año en estas mismas fechas pasó lo mismo, no es noticia. Solo aparece cuando el periodo llega a hoy.')+(AVISOS.length ? '<small class="av-n">'+AVISOS.length+' hallazgos</small>' : '')+'</h2><span class="mini">'+esc(quien)+' · '+textoCmp()+'</span>'+
     (AVISOS.length ? '<div class="avisos-lista">'+AVISOS.map(filaAviso).join('')+'</div>' : '<span class="mini">Sin cambios relevantes con este filtro.</span>');
 }
+// Análisis de lo que cambió (js/cambios.js): mismas ventanas que los avisos de arriba, en fechas, para el motor de Pregunta a INAMI
+function ctxCambios(){
+  const F = filtro(), aa = cmpFijo() || S.cmp==='aa', N = cmpN(), iso = i => isoDe(fechaBase(P0+i)), ya = (a, b) => P0+a-364>=0 ? [isoDe(fechaBase(P0+a-364)), isoDe(fechaBase(P0+b-364))] : null;
+  const filtroN = F.nd!=null ? { n:[].concat(F.nd).map(i => D.nats[i][0]) } : F.ss ? { e:F.ss.map(i => EST[i]) } : null;
+  const inds = [], notas = []; let cmpTxt = '';
+  INDS.forEach(m => { if (filtroN && filtroN.n && !m.nat) return; if (filtroN && filtroN.e && m.sinEdo) return;
+    const U = finDatos(m.k);
+    if (aa){ const r = refFija() || (S.cmp==='aa' ? (() => { const q0 = idxBase(isoDe(new Date(INICIO.getFullYear()-1, INICIO.getMonth(), INICIO.getDate()))); return q0>=0 ? { t:'aa', q0:q0, txt:'el mismo periodo del año pasado' } : null; })() : null);
+      if (!r || U<1) return; const q0 = r.t==='prev' ? P0-U : r.q0; if (q0<0) return;
+      cmpTxt = r.t==='aa' ? (S.per==='anio' ? r.txt : 'el mismo periodo del año pasado') : r.txt;
+      inds.push({ k:m.k, cur:[iso(0), iso(U-1)], ref:[isoDe(fechaBase(q0)), isoDe(fechaBase(q0+U-1))], ya:null }); return; }
+    const w = S.cmp==='sem' ? semanasCmp(U) : [U-N, U, U-2*N, U-N]; if (!w || P0+w[2]<0) return;
+    cmpTxt = S.cmp==='sem' ? 'la semana anterior' : S.cmp===90 ? 'los 3 meses anteriores' : 'los '+N+' días anteriores';
+    const yc = ya(w[0], w[1]-1), yr = ya(w[2], w[3]-1);
+    inds.push({ k:m.k, cur:[iso(w[0]), iso(w[1]-1)], ref:[iso(w[2]), iso(w[3]-1)], ya:yc && yr ? { cur:yc, ref:yr } : null }); });
+  if (!inds.length) return null;
+  const cur = inds.slice().sort((a, b) => a.cur[1]<b.cur[1] ? 1 : a.cur[1]>b.cur[1] ? -1 : 0)[0].cur;   // el periodo de la mayoría (la base más al día)
+  // Días de descanso obligatorio en la semana: solo con «Semana anterior», donde un solo día pesa
+  const fest = [];
+  if (S.cmp==='sem' && !aa && window.IANAMI_FESTIVOS){ const x = inds[0];
+    [x.ref, x.cur].forEach((p, j) => window.IANAMI_FESTIVOS(+p[0].slice(0,4)).concat(window.IANAMI_FESTIVOS(+p[1].slice(0,4))).forEach(f => { if (f[0]>=p[0] && f[0]<=p[1]) fest.push('La semana '+(j ? 'actual' : 'anterior')+' incluye un día de descanso obligatorio: '+f[1]+' ('+fechaISO(f[0])+').'); })); }
+  if (F.r && F.nd!=null && F.n==null) notas.push('Filtro por región: '+nombreRegion()+'.');
+  return { aa:aa, sem:S.cmp==='sem' && !aa, cmpTxt:cmpTxt, ent:nombreFiltro() || 'todo el país', filtro:filtroN, inds:inds, cur:cur, festivos:[...new Set(fest)], notas:notas };
+}
+window.IANAMI_CTX_CAMBIOS = () => ctxCambios();   // para las pruebas
+function abrirCambios(){ const c = ctxCambios(); cargarModulo('cambios').then(() => { if (window.IANAMI_CONSULTA && c) window.IANAMI_CONSULTA.cambios(c); }, () => {}); }
+// Se abre al soltar (el panel puede repintarse entre presionar y soltar, p. ej. al salir de una fecha) y con teclado (clic sin puntero)
+document.addEventListener('pointerup', e => { if (e.button===0 && e.target.closest && e.target.closest('[data-analizar]')) abrirCambios(); }, true);
+document.addEventListener('click', e => { if (e.detail===0 && e.target.closest && e.target.closest('[data-analizar]')) abrirCambios(); }, true);
 const barrasNat = (l, color) => { const mx = l.length?l[0][1]:1; return l.map(r => '<button class="barra" data-n="'+r[0]+'"><span>'+(r[2] ? r[2]+'.º ' : '')+esc(D.nats[r[0]][0])+'</span><span class="b"><i style="width:'+(r[1]/mx*100).toFixed(1)+'%;background:'+color+'"></i></span><span class="x">'+corto(r[1])+'</span></button>').join(''); };
 function htmlBreve(n){                          // datos clave de una nacionalidad
   const rr = pvRei(null,n), ts = comp('tram_se',null,n), H = suma(ts,0,8), M = suma(ts,8,16), nn = comp('can_nna',null,n), nna = suma(nn,0,12), na = nn.reduce((t,x,i)=>t+(i%3===1?x:0),0);
@@ -1507,9 +1536,10 @@ const MODULOS = { control:['datos/control.js','js/control.js'], regulacion:['dat
   consulta:['datos/control.js','datos/proteccion.js','datos/regulacion.js','datos/vocabulario.js','js/consulta.js'],
   analizar:['datos/control.js','datos/proteccion.js','datos/regulacion.js','datos/vocabulario.js','js/consulta.js','js/analizar.js'],
   arma:['datos/control.js','datos/proteccion.js','datos/regulacion.js','datos/vocabulario.js','js/consulta.js','js/informes.js'],
-  vistazo:['datos/control.js','datos/proteccion.js','datos/regulacion.js','datos/vocabulario.js','js/consulta.js','js/vistazo.js'] };
-const NOM_MOD = { control:'Control migratorio', regulacion:'Regulación migratoria', proteccion:'Protección al migrante', consulta:'Pregunta a INAMI', analizar:'Informe migratorio', arma:'Arma tu informe', vistazo:'Vistazo' };
-const LISTO_MOD = { control:'IANAMI_CONTROL', regulacion:'IANAMI_REGULACION', proteccion:'IANAMI_PROTECCION', consulta:'IANAMI_CONSULTA', analizar:'IANAMI_ANALIZAR', arma:'IANAMI_ARMA', vistazo:'IANAMI_VISTAZO' };
+  vistazo:['datos/control.js','datos/proteccion.js','datos/regulacion.js','datos/vocabulario.js','js/consulta.js','js/vistazo.js'],
+  cambios:['datos/control.js','datos/proteccion.js','datos/regulacion.js','datos/vocabulario.js','js/consulta.js','js/cambios.js'] };
+const NOM_MOD = { control:'Control migratorio', regulacion:'Regulación migratoria', proteccion:'Protección al migrante', consulta:'Pregunta a INAMI', analizar:'Informe migratorio', arma:'Arma tu informe', vistazo:'Vistazo', cambios:'el análisis de lo que cambió' };
+const LISTO_MOD = { control:'IANAMI_CONTROL', regulacion:'IANAMI_REGULACION', proteccion:'IANAMI_PROTECCION', consulta:'IANAMI_CONSULTA', analizar:'IANAMI_ANALIZAR', arma:'IANAMI_ARMA', vistazo:'IANAMI_VISTAZO', cambios:'IANAMI_CAMBIOS' };
 const BAJADOS = {};
 const modListo = k => !!window[LISTO_MOD[k]];
 function bajarJS(src){ return BAJADOS[src] || (BAJADOS[src] = new Promise((ok, mal) => { const s = document.createElement('script'); s.src = src+(VERSION ? '?'+VERSION : '');

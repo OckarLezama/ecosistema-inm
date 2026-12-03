@@ -590,6 +590,7 @@ function fraseFiltros(q, quitar){
   return l.join(' ').replace(/^· /, '· ');
 }
 function titulo(r){
+  if (r.tipo==='cambios') return r.tit;
   if (r.tipo==='perfil') return 'Perfil de '+r.pf.nom+' · '+rangoTxt(r.q.d0, r.q.d1);
   const q = r.q, ind = r.ind, L = r.listas[0], f = fraseFiltros(q, r.tipo==='comp' ? r.cdim : null), sf = f ? ' '+f : '';
   if (r.tipo==='cambio'){ const c = r.cam, nm = x => nomPer(x[0], x[1]); return 'Cambio en '+ind.nom+sf+(c.dim ? ', por '+min(c.nomDim) : '')+': '+nm([q.d0, q.d1])+' contra '+nm(c.A); }
@@ -792,6 +793,7 @@ function bulletsCar(r){ const X = datosCar(r), L = X.L, b = x => '<b>'+x+'</b>',
   if (hasta.length>n) l.push('Acumulado del 1 oct 2024 (inicio de la administración) al '+fechaTxt(q.d1<X.corte ? q.d1 : X.corte)+': '+b(hasta.length)+' caravanas, '+b(mesa(hasta.reduce((t, c) => t+(c.p || 0), 0)))+' personas.');
   return out; }
 function hoja(r, fmt, angosta){
+  if (r.tipo==='cambios') return window.IANAMI_CAMBIOS.hoja(r, fmt);
   if (r.tipo==='perfil') return hojaPF(r, fmt);
   if (r.ind.k==='carn' || r.ind.k==='carp') return hojaCar(r, fmt);
   const q = r.q, T = r.total, nna = r.ind.nna, ch = [], ahora = new Date(), mk = (op) => { ch.push(op); return 'c'+(ch.length-1); };
@@ -893,6 +895,7 @@ const colInd = r => r.tipo==='perfil' ? '#2B2926' : ({ r:VERDE, i:ROJO, u:OCRE }
 // «Por año: 2024 (oct–dic) 280 MIL 260 · 2025 216 MIL 932 · …»
 const lineaAnios = (A, f) => A.map(x => x.y+(x.ent ? '' : ' ('+x.sub+')')+' '+f(x)).join(' · ');
 function bullets(r){
+  if (r.tipo==='cambios') return window.IANAMI_CAMBIOS.bullets(r);
   if (r.ind.k==='carn' || r.ind.k==='carp') return bulletsCar(r);
   const q = r.q, b = x => '<b>'+x+'</b>', l = [];
   if (r.tipo==='perfil'){ const P = r.pf;
@@ -991,7 +994,7 @@ function montar(){
   document.addEventListener('keydown', e => { if (e.key==='Escape' && abierto){ if (!$('cq-menu').hidden) cerrarMenu(); else cerrar(); } });
   new ResizeObserver(() => GR.forEach(c => c.resize())).observe($('cq-hw'));
 }
-function abrir(){ montar(); $('cq').hidden = false; document.body.classList.add('modal'); abierto = true; setTimeout(() => $('cq-q').focus(), 30); }
+function abrir(){ montar(); $('cq-caja').classList.remove('cmb'); $('cq-t').textContent = 'Pregunta a INAMI'; $('cq').hidden = false; document.body.classList.add('modal'); abierto = true; setTimeout(() => $('cq-q').focus(), 30); }
 function cerrar(){ $('cq').hidden = true; document.body.classList.remove('modal'); abierto = false; cerrarMenu();
   // al cerrar se limpia todo: la próxima vez abre en blanco
   limpiar(); }
@@ -1002,16 +1005,16 @@ let HIST = [], deshaciendo = false;
 function deshacer(){ HIST.pop(); const prev = HIST[HIST.length-1]; if (!prev){ limpiar(); $('cq-q').focus(); return; } deshaciendo = true; Q = JSON.parse(prev); pintar(); deshaciendo = false; }
 function consultar(q){ const fmt = Q ? Q.fmt : 'h', modo = Q ? Q.modo : 'f'; Q = q; Q.fmt = fmt; Q.modo = modo || 'f'; limitar(Q); pintar(); }
 function pintar(){
-  R = calcular(Q); if (!deshaciendo){ const k = JSON.stringify(Q); if (HIST[HIST.length-1]!==k) HIST.push(k); if (HIST.length>30) HIST.shift(); } $('cq-inicio').hidden = true; $('cq-res').hidden = false; $('cq-caja').classList.add('con');
+  R = Q.cambios ? window.IANAMI_CAMBIOS.calcular(Q.cambios) : calcular(Q); if (!deshaciendo){ const k = JSON.stringify(Q); if (HIST[HIST.length-1]!==k) HIST.push(k); if (HIST.length>30) HIST.shift(); } $('cq-inicio').hidden = true; $('cq-res').hidden = false; $('cq-caja').classList.add('con');
   pintarFrase();
   const fix = (Q.fix || []).map(x => 'Entendí «'+x[0]+'» como «'+x[1]+'».'), av = fix.concat(R.avisos);
-  $('cq-av').innerHTML = (R.resp ? '<p class="cq-resp">'+R.resp+'</p>' : '')+(av.length ? '<div class="cq-avisos">'+av.map(a => '<div>'+esc(a)+'</div>').join('')+'</div>' : '')+
+  $('cq-av').innerHTML = (Q.cambios ? '<details class="cmb-met"><summary>Cómo se lee este análisis</summary><p>'+window.IANAMI_CAMBIOS.METODO+'</p></details>' : '')+(R.resp ? '<p class="cq-resp">'+R.resp+'</p>' : '')+(av.length ? '<div class="cq-avisos">'+av.map(a => '<div>'+esc(a)+'</div>').join('')+'</div>' : '')+
     (Q.sugs && Q.sugs.length ? '<div class="cq-ej cq-quis"><span>¿Quisiste decir?</span>'+Q.sugs.map(e => '<button type="button" data-cqej="'+esc(e)+'">'+esc(e)+'</button>').join('')+'</div>' : '');
   document.querySelectorAll('[data-cqfmt]').forEach(b => b.classList.toggle('on', b.dataset.cqfmt===Q.fmt));
   const bul = Q.modo==='b'; document.querySelectorAll('[data-cqmodo]').forEach(b => { b.classList.toggle('on', b.dataset.cqmodo===(bul ? 'b' : 'f')); b.setAttribute('aria-pressed', b.dataset.cqmodo===(bul ? 'b' : 'f')); });
   $('cq-res').classList.toggle('bul', bul); const wa = document.querySelector('[data-cqacc="wa"]'); wa.querySelector('span').textContent = bul ? 'WhatsApp' : 'Compartir';
   wa.title = bul ? 'Abre WhatsApp con el texto de las viñetas, listo para enviar' : 'En celular o tableta abre el menú para compartir con la imagen; en computadora abre WhatsApp Web y descarga la imagen';
-  $('cq-ir').querySelector('span').textContent = 'Ver en el tablero'; $('cq-ir').title = 'Abre '+R.ind.proc+' con esta consulta'; $('cq-nt').textContent = notaTablero();
+  $('cq-ir').querySelector('span').textContent = R.tipo==='cambios' ? 'Volver al tablero' : 'Ver en el tablero'; $('cq-ir').title = 'Abre '+R.ind.proc+' con esta consulta'; $('cq-nt').textContent = notaTablero();
   const hw = $('cq-hw'); hw.className = 'cq-hw'+(Q.fmt==='v' ? ' vert' : ''); GR.forEach(c => c.dispose());
   if (bul){ hw.className = 'cq-hw bul'; hw.innerHTML = hojaBul(R, 'h'); GR = []; $('cq-msg').textContent = ''; clearTimeout(tPrep); PREP = null; botonCompartir(true); return; }
   const h = hoja(R, Q.fmt, hw.clientWidth>0 && hw.clientWidth<600); hw.innerHTML = h.html; GR = dibujar(hw, h.ch, true); $('cq-msg').textContent = ''; prepararImagen();
@@ -1020,6 +1023,7 @@ function pintar(){
 const SLOT = ['n','e','p','est','of','doc','tt'];
 const TODO = { n:'todas las nacionalidades', e:'todas las O.R.', p:'todos los puntos', est:'todas las estaciones', of:'todas las oficinas', doc:'todos los documentos', tt:'todos los trámites', mod:'toda modalidad', via:'todas las vías', sexo:'ambos sexos', edad:'todas las edades', cond:'toda condición', mot:'todo motivo' };
 function pintarFrase(){
+  if (Q.cambios){ $('cq-frase').innerHTML = '<span class="cq-cj">Análisis de lo que cambió · '+esc(Q.cambios.ent)+' · '+esc(rangoTxt(Q.cambios.cur[0], Q.cambios.cur[1]))+' contra '+esc(Q.cambios.cmpTxt)+'</span>'; return; }
   if (Q.perfil){ const B0 = BASES[INDK[Q.ind].b], d = Q.perfil.dim, i = (Q.filtros[d] || [])[0];
     const cz = Q.perfil.cz, j = cz ? (Q.filtros[cz.dim] || [])[0] : null;
     $('cq-frase').innerHTML = '<span class="cq-cj">Todo de</span><button type="button" class="cq-pz fil" data-cqquita="'+d+':'+i+'" title="Quitar">'+(d==='e' ? 'O.R. ' : '')+esc(Q.perfil.nom)+' <small>×</small></button>'+(cz ? '<span class="cq-cj">en</span><button type="button" class="cq-pz fil" data-cqquita="'+cz.dim+':'+j+'" title="Quitar">'+esc(cz.nom)+' <small>×</small></button>' : '')+'<span class="cq-cj">en</span><button type="button" class="cq-pz" data-pz="per">'+esc(rangoTxt(Q.d0, Q.d1))+' <small>▾</small></button><button type="button" class="cq-pz mas" data-pz="ind">+ ver un solo indicador</button>'; return; }
@@ -1198,9 +1202,10 @@ const ACEPTA = { control:{ n:3, e:3, p:1, via:1 }, regulacion:{ n:3, e:3, doc:1,
 function noPasan(){ const a = ACEPTA[R.ind.ir.vista==='dv' || R.ind.ir.vista==='val' ? R.ind.ir.vista : R.ind.ir.d] || {}, B = R.B, l = [];
   Object.keys(Q.filtros).forEach(d => { const v = Q.filtros[d] || []; if (!v.length) return; const n = a[d] || 0; if (v.length>n) l.push(n ? v.slice(n).map(i => B.dims[d].vals[i]).join(', ')+' (la vista filtra '+(n===1 ? 'un solo valor' : 'hasta '+n)+' de '+min(B.dims[d].nom)+')' : min(B.dims[d].nom)+': '+v.map(i => B.dims[d].vals[i]).join(', ')); });
   return l; }
-function notaTablero(){ const l = noPasan(), cruce = R.tipo==='fuentes';
+function notaTablero(){ if (R.tipo==='cambios') return ''; const l = noPasan(), cruce = R.tipo==='fuentes';
   return (cruce ? 'La comparación con el sistema se abrirá completa en Analizar; por ahora te lleva a Rescates. ' : '')+(l.length ? 'En el tablero no se aplica: '+l.join('; ')+'.' : ''); }
 function irTablero(){
+  if (R.tipo==='cambios'){ cerrar(); return; }
   if (R.tipo==='perfil'){ const pf = R.pf; if (window.IANAMI_PULSO && window.IANAMI_PULSO.verLugar){ cerrar(); window.IANAMI_PULSO.verLugar(pf.dim, pf.nomN || pf.nom); } return; }
   const ind = R.ind, B = R.B, f = Q.filtros, nom = d => (f[d] || []).map(i => B.dims[d].vals[i]);
   if (ind.ir.d==='pulso'){ const P = window.IANAMI_PULSO; if (!P) return; cerrar(); if (ind.ir.capa) P.verCapa(ind.ir.capa); else P.verInd(ind.ir.ind, nom('n')[0]); return; }
@@ -1216,5 +1221,8 @@ function irTablero(){
 // Motor de cálculo para Analizar (js/analizar.js): mismas bases, mismas reglas y mismos textos que Pregunta a INAMI
 window.IANAMI_MOTOR = { BASES:BASES, IND:IND, INDK:INDK, suma:suma, total:total, porDim:porDim, serie:serie, cubetas:cubetas, medParte:medParte, parteDe:parteDe,
   entender:entender, calcular:calcular, limitar:limitar, nuevaQ:nuevaQ, bullets:bullets, titulo:titulo, sumaDias:sumaDias, difDias:difDias, finBase:finBase, fechaTxt:fechaTxt, rangoTxt:rangoTxt, INI:INI, FIN:FIN, mesa:mesa, flB:flB };
-window.IANAMI_CONSULTA = { abrir:abrir, cerrar:cerrar, _prueba:{ entender:entender, calcular:calcular, nuevaQ:nuevaQ, limitar:limitar, titulo:titulo, IND:IND, BASES:BASES, suma:suma, bullets:bullets, textoBullets:textoBullets } };
+// Análisis de lo que cambió (js/cambios.js): misma ventana y mismos botones, con el contexto que manda el Pulso
+function cambios(ctx){ montar(); $('cq').hidden = false; document.body.classList.add('modal'); abierto = true; HIST = []; $('cq-caja').classList.add('cmb'); $('cq-t').textContent = 'Análisis de lo que cambió';
+  Q = Object.assign(nuevaQ(), { cambios:ctx, d0:ctx.cur[0], d1:ctx.cur[1], fmt:'h', modo:'f' }); pintar(); }
+window.IANAMI_CONSULTA = { abrir:abrir, cerrar:cerrar, cambios:cambios, _prueba:{ entender:entender, calcular:calcular, nuevaQ:nuevaQ, limitar:limitar, titulo:titulo, IND:IND, BASES:BASES, suma:suma, bullets:bullets, textoBullets:textoBullets } };
 })();
