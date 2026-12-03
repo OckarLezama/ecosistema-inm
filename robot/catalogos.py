@@ -224,6 +224,10 @@ PUNTOS_REPATRIACION = {'Punto de Internación El Chaparral, B.C.': ('El Chaparra
  'A. I. Hermosillo': ('Hermosillo (vuelos)', -111.05, 29.09),
  'Campeche': ('Campeche (vuelos)', -90.5, 19.82)}
 
+# Estaciones cerradas (dic 2026, confirmado con DGCVM): si pasan días sin registros no es error del archivo;
+# se anota solo para seguimiento, no va a «Corregir con el área»
+ESTACIONES_CERRADAS = {'Estación Migratoria Los Cabos', 'Estación Migratoria Janos'}
+
 # estación o estancia: (longitud, latitud)
 ESTACIONES = {'Estación Migratoria Tuxtla Gutiérrez': (-93.12, 16.75),
  'Estación Migratoria Tapachula': (-92.26, 14.91),

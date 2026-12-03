@@ -1,5 +1,5 @@
 IA-NAMI · REPORTE DE CONVERSIÓN
-Generado: 2026-12-03 07:34
+Generado: 2026-12-03 12:09
 Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
 
 == Ingresos  ·  DGCVM INGRESOS 1 dic 26.xlsx, DGCVM INGRESOS 2024-10-01 a 2024-12-31 entregado 2026-10-26.xlsx, DGCVM INGRESOS 2025.xlsx, DGCVM INGRESOS 2026-01-01 a 2026-11-23 entregado 2026-11-24.xlsx, DGCVM INGRESOS 24 nov 26.xlsx, DGCVM INGRESOS 25 nov 26.xlsx, DGCVM INGRESOS 26 nov 26.xlsx, DGCVM INGRESOS 27 nov 26.xlsx, DGCVM INGRESOS 28 nov 26.xlsx, DGCVM INGRESOS 29 nov 26.xlsx, DGCVM INGRESOS 30 nov 26.xlsx  ·  cargado 2026-12-02
@@ -19,7 +19,6 @@ Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
    · 1 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: NO HAY REERENCIA.
    · 3,353 casos (2,301 renglones) vienen con nacionalidad mexicana; no se cuentan en segunda revisión ni en rechazos (igual que Control migratorio)
    · Encabezado «PUNTO» leído como «PUNTO DE INTERNACION».
-   · [corregir] «PUNTO DE INTERNACION» trae «Punto de Internación Mesa de Otay» desde el 18 mar 2025 (41 renglones) en lugar de «Punto de internación Mesa de Otay», como se escribía antes. Se cuenta como el mismo punto; pedir que se escriba igual.
 
 == Trámites  ·  DGRAM TRAMITES MIGRATORIOS 1 dic 26.xlsx, DGRAM TRAMITES MIGRATORIOS 14 al 17 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 18 al 19 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 20 al 25 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 2024.xlsx, DGRAM TRAMITES MIGRATORIOS 2025.xlsx, DGRAM TRAMITES MIGRATORIOS 2026.xlsx, DGRAM TRAMITES MIGRATORIOS 26 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 27 al 29 nov 26.xlsx, DGRAM TRAMITES MIGRATORIOS 30 nov 26.xlsx  ·  cargado 2026-12-02
    1,005,241 renglones · total 1,005,241 · del 2024-10-02 al 2026-12-01
@@ -47,8 +46,8 @@ Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
    35,638 renglones · total 155,925 · del 2024-10-01 al 2026-12-01
    Días sin datos: 2 → 2025-11-12, 2026-12-02
    En «Otras» nacionalidades: 2 (0.0%)
-   · [corregir] Sin datos del 21 al 25 sep en: Estación Migratoria Janos. Antes y después sí traen; si esos días hubo movimiento, falta en el archivo.
-   · [corregir] Sin datos del 4 al 16 nov en: Estación Migratoria Los Cabos. Antes y después sí traen; si esos días hubo movimiento, falta en el archivo.
+   · Estación Migratoria Janos (estación cerrada): sin registros del 21 al 25 sep. Solo para seguimiento; no es un error del archivo.
+   · Estación Migratoria Los Cabos (estación cerrada): sin registros del 4 al 16 nov. Solo para seguimiento; no es un error del archivo.
    · [corregir] Revisar el 16 nov: 31, menos de un tercio de lo normal para ese día de la semana (≈110). Puede faltar parte del archivo.
 
 == Canalizados NNA  ·  DGCVM CANALIZADOS_NNA 1 dic 26.xlsx, DGCVM CANALIZADOS_NNA 24 nov 26.xlsx, DGCVM CANALIZADOS_NNA 25 nov 26.xlsx, DGCVM CANALIZADOS_NNA 26 nov 26.xlsx, DGCVM CANALIZADOS_NNA 27 al 29 nov 26.xlsx, DGCVM CANALIZADOS_NNA 30 nov 26.xlsx, DGCVM CANALIZADOS_NNA consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-12-02

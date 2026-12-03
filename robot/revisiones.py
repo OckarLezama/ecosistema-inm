@@ -5,11 +5,23 @@ Las llama robot/convertir.py con las bases ya leídas (B) y regresan textos que 
   2. Puntos que se quedan en cero: un punto, O.R. o estación que traía datos casi a diario y de pronto pasa 5 días o más sin nada.
   3. Saltos: un día con más del triple o menos de un tercio de lo normal para ese día de la semana.
 Solo se revisan los últimos 90 días de cada base (lo que el área todavía puede corregir); lo anterior ya se avisó en su carga."""
+import unicodedata
+
 import pandas as pd
+
+import catalogos as C
 
 MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 VENTANA = 90          # días hacia atrás desde el último día de la base
 MIN_HUECO = 5         # días seguidos sin datos para avisar
+SEGUIMIENTO = "[seguimiento] "   # no es error: va a las notas («Para saber»), no a «Corregir con el área»
+
+
+def _n(x):
+    return " ".join("".join(c for c in unicodedata.normalize("NFD", str(x).upper()) if unicodedata.category(c) != "Mn").split())
+
+
+CERRADAS = {_n(x) for x in C.ESTACIONES_CERRADAS}
 CONTEOS = {"ing", "seg", "pres", "ret", "recib"}       # resc y rep ya revisan sus repetidos al cargarse
 LUGARES = {"ing": ("punto", "PUNTO DE INTERNACION", "Puntos"), "rep": ("punto", "PUNTO_REPATRIACION", "Puntos"),
            "pres": ("estacion", "estacion", "Estaciones"), "resc": ("O.R.", "O.R.", "O.R.")}
@@ -46,7 +58,7 @@ def huecos(t, col, nombre_col):
     base = set(x["DIA"])                                           # días en que la base sí trae algo
     pres = x.groupby(col)["DIA"].apply(set)
     nom = x.groupby(col)[nombre_col].first() if nombre_col != col else None
-    hallados = {}
+    hallados, cerradas = {}, []
     for g, s in pres.items():
         i = 0
         while i < len(dias):
@@ -61,13 +73,18 @@ def huecos(t, col, nombre_col):
             if largo >= MIN_HUECO and dias[i] > fin - pd.Timedelta(days=VENTANA) and len(antes) >= 28 and sum(d in s for d in antes) >= 24:
                 hasta = dias[j]
                 sigue = j + 1 >= len(dias)
+                lugar = str(nom[g] if nom is not None else g).strip()
+                if _n(lugar) in CERRADAS:                          # estación cerrada: solo seguimiento
+                    cerradas.append(f"{SEGUIMIENTO}{lugar.title()} (estación cerrada): sin registros {rango(dias[i], hasta)}{' y sigue así al último día de la base' if sigue else ''}. Solo para seguimiento; no es un error del archivo.")
+                    i = j + 1
+                    continue
                 hallados.setdefault((dias[i], hasta, sigue), []).append(str(nom[g] if nom is not None else g).strip().title())
             i = j + 1
     # Los que terminan el mismo día van juntos: «Sin datos hasta el 12 oct: Cozumel y Morelia (desde el 1), Mérida (desde el 3)…»
     fin_igual = {}
     for (a, b, sigue), lug in hallados.items():
         fin_igual.setdefault((b, sigue), []).append((a, sorted(lug)))
-    l = []
+    l = sorted(cerradas)
     for (b, sigue), grupos in sorted(fin_igual.items()):
         grupos.sort()
         if len(grupos) == 1 and not sigue:

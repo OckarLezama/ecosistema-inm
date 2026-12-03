@@ -780,7 +780,10 @@ def main():
     # -- Revisiones de la carga: repetidos, puntos que se quedan en cero y saltos (robot/revisiones.py)
     for k, l in revisiones.revisar(B).items():
         for x in l:
-            corregir(k, x)
+            if x.startswith(revisiones.SEGUIMIENTO):
+                avisar(k, x[len(revisiones.SEGUIMIENTO):])
+            else:
+                corregir(k, x)
 
     # -- Estado de cada base (para la sección Bases y el reporte)
     salida["bases"] = []

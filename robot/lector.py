@@ -356,6 +356,8 @@ def unificar(t, col, base):
         c = g.index[0]
         for v, r in g.iloc[1:].iterrows():
             canon[v] = c
+            if norm(v) == norm(c):                     # solo cambia mayúscula o acento («internación» / «Internación»): mismo lugar, no se pide corregir
+                continue
             corregir(base, f"«{col}» trae «{v}» desde el {r['min'].day} {MES3[r['min'].month - 1]} {r['min'].year} ({int(r['size']):,} renglones) "
                            f"en lugar de «{c}», como se escribía antes. Se cuenta como el mismo punto; pedir que se escriba igual.")
     if canon:
