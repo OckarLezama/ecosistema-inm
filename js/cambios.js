@@ -161,7 +161,8 @@ function calcular(ctx){
   ev.sort((a,b) => a.f<b.f ? -1 : 1);
   // Notas: bases con menos días, sin año anterior, festivos en la semana, cifras protegidas
   const notas = [], fin = ctx.cur[1];
-  filas.forEach(r => { if (r.x.cur[1]<fin) notas.push(r.c.nom+' trae datos hasta el '+dia(r.x.cur[1])+': se compara con los mismos días.'); });
+  const atr = {}; filas.forEach(r => { if (r.x.cur[1]<fin) (atr[r.x.cur[1]] = atr[r.x.cur[1]] || []).push(r.c.nom); });   // una sola nota por fecha
+  Object.keys(atr).sort().reverse().forEach(f => notas.push(lista(atr[f])+(atr[f].length>1 ? ' traen' : ' trae')+' datos hasta el '+dia(f)+'; se compara con los mismos días.'));
   if (!ctx.aa && filas.some(r => r.y==null && !r.chico)) notas.push('Sin datos suficientes del mismo periodo del año pasado para '+lista(filas.filter(r => r.y==null && !r.chico).map(r => r.c.nom))+'.');
   (ctx.festivos || []).forEach(f => notas.push(f));
   (ctx.notas || []).forEach(f => notas.push(f));
