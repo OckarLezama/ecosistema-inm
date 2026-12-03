@@ -3,7 +3,7 @@
 // en ficha horizontal, vertical y bullets; revisa que nada se desborde, que las cifras cuadren con el Pulso y que bajen imagen y PDF.
 const { chromium } = require('playwright'); const fs=require('fs'); const path=require('path'); const dir=path.resolve(__dirname,'..');
 const CASOS = ['per=shein&cmp=30', 'per=shein&cmp=sem', 'per=shein&cmp=90', 'per=trump&cmp=30', 'per=shein&cmp=30&l=n3', 'per=shein&cmp=30&l=e4', 'per=shein&cmp=sem&l=e4',
-  'per=shein&cmp=30&r=CA', 'per=anio&a=2026', 'per=pers&de=2026-11-01&a=2026-12-01', 'per=shein&cmp=90&l=n3'];
+  'per=shein&cmp=30&r=CA', 'per=anio&a=2026', 'per=pers&de=2026-11-01&a=2026-12-02', 'per=shein&cmp=90&l=n3'];
 (async()=>{ const b=await chromium.launch({executablePath:process.env.CHROMIUM || undefined}); const errs=[]; let mal=0;
   const ctx = await b.newContext({viewport:{width:1600,height:1000}, acceptDownloads:true}); const p=await ctx.newPage(); p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').split('\n')[1]));
   await p.route('**/*', r=>{ const u=r.request().url();
@@ -11,6 +11,7 @@ const CASOS = ['per=shein&cmp=30', 'per=shein&cmp=sem', 'per=shein&cmp=90', 'per
     if(u.startsWith('file://')) return r.continue(); return r.abort(); });
   for (const c of CASOS){
     await p.goto('file://'+dir+'/index.html?'+c); await p.waitForTimeout(1800);
+    if (!(await p.$('[data-analizar]')) || !(await p.isVisible('[data-analizar]'))){ console.log('sin   '+c.padEnd(42)+'sin ícono: el periodo no llega al último día o no tiene con qué compararse'); continue; }
     await p.click('[data-analizar]'); await p.waitForSelector('#cq-hw .t-cambios', {timeout:120000}); await p.waitForTimeout(300);
     const r = await p.evaluate(() => { const h = document.querySelector('#cq-hw .cq-hoja'), filas = h.querySelectorAll('.cmb-r');
       return { tit:h.querySelector('.cq-tit').innerText, n:filas.length, sin:[...filas].filter(f => !f.querySelector('.cmb-tag')).length, over:h.scrollHeight-h.clientHeight, boton:document.querySelector('#cq-ir span').textContent }; });

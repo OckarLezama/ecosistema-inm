@@ -213,6 +213,15 @@ PUNTOS_REPATRIACION = {'Punto de Internación El Chaparral, B.C.': ('El Chaparra
  'A.I San Luis Potosí': ('San Luis Potosí (vuelos)', -100.93, 22.25),
  'A.I. Tapachula': ('Tapachula (vuelos)', -92.37, 14.79),
  'A. I. Tapachula': ('Tapachula (vuelos)', -92.37, 14.79),   # así llegó el 21 nov 2026
+ # dic 2026: la base de DGPMV agrega «de» o quita espacios en estos aeropuertos; también faltaban Los Cabos y Hermosillo
+ 'A. I. de Cancún': ('Cancún (vuelos)', -86.88, 21.04),
+ 'A. I. de Ciudad de México': ('AICM (vuelos)', -99.07, 19.44),
+ 'A.I. Ciudad de México': ('AICM (vuelos)', -99.07, 19.44),
+ 'A. I. de Guadalajara': ('Guadalajara (vuelos)', -103.31, 20.52),
+ 'A. I. de Monterrey': ('Monterrey (vuelos)', -100.11, 25.78),
+ 'A. I. Los Cabos': ('Los Cabos (vuelos)', -109.72, 23.15),
+ 'A. I. de Los Cabos': ('Los Cabos (vuelos)', -109.72, 23.15),
+ 'A. I. Hermosillo': ('Hermosillo (vuelos)', -111.05, 29.09),
  'Campeche': ('Campeche (vuelos)', -90.5, 19.82)}
 
 # estación o estancia: (longitud, latitud)
