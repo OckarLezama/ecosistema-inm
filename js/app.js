@@ -1274,6 +1274,9 @@ function abrirCambios(){ const c = ctxCambios(); cargarModulo('cambios').then(()
 // Se abre al soltar (el panel puede repintarse entre presionar y soltar, p. ej. al salir de una fecha) y con teclado (clic sin puntero)
 document.addEventListener('pointerup', e => { if (e.button===0 && e.target.closest && e.target.closest('[data-analizar]')) abrirCambios(); }, true);
 document.addEventListener('click', e => { if (e.detail===0 && e.target.closest && e.target.closest('[data-analizar]')) abrirCambios(); }, true);
+// Precarga: los datos del análisis (y de Pregunta a INAMI) pesan; se cargan en segundo plano cuando la página ya está quieta, para que el ícono abra al instante
+window.addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || (f => f()))(() => {
+  if (!(navigator.connection && navigator.connection.saveData)) cargarModulo('cambios', true).catch(() => {}); }, { timeout:5000 }), 3000));
 const barrasNat = (l, color) => { const mx = l.length?l[0][1]:1; return l.map(r => '<button class="barra" data-n="'+r[0]+'"><span>'+(r[2] ? r[2]+'.º ' : '')+esc(D.nats[r[0]][0])+'</span><span class="b"><i style="width:'+(r[1]/mx*100).toFixed(1)+'%;background:'+color+'"></i></span><span class="x">'+corto(r[1])+'</span></button>').join(''); };
 function htmlBreve(n){                          // datos clave de una nacionalidad
   const rr = pvRei(null,n), ts = comp('tram_se',null,n), H = suma(ts,0,8), M = suma(ts,8,16), nn = comp('can_nna',null,n), nna = suma(nn,0,12), na = nn.reduce((t,x,i)=>t+(i%3===1?x:0),0);
@@ -1547,6 +1550,7 @@ function bajarJS(src){ return BAJADOS[src] || (BAJADOS[src] = new Promise((ok, m
 function cargarModulo(k, enPagina){
   if (modListo(k)) return Promise.resolve();
   const av = $('cargando'); av.classList.remove('error'); av.textContent = 'Cargando '+NOM_MOD[k]+'…'; av.hidden = !!enPagina;
+  (MODULOS[k] || []).forEach(src => { if (!BAJADOS[src] && window.fetch && location.protocol!=='file:') fetch(src+(VERSION ? '?'+VERSION : '')).catch(() => {}); });   // se descargan todos a la vez; se ejecutan en orden
   return (MODULOS[k] || []).reduce((p, src) => p.then(() => bajarJS(src)), Promise.resolve())
     .then(() => { av.hidden = true; }, e => { av.classList.add('error'); av.textContent = 'No se pudo cargar '+NOM_MOD[k]+'. Revisa tu conexión e inténtalo de nuevo.'; setTimeout(() => { av.hidden = true; }, 4500); throw e; });
 }

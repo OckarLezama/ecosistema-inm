@@ -1165,11 +1165,13 @@ function prepararImagen(){ clearTimeout(tPrep); PREP = null; botonCompartir(fals
       if (k!==clavePrep()) return; PREP = { k:k, blob:blob, file:new File([blob], nombreArch()+'.png', { type:'image/png' }) }; botonCompartir(true); } catch(e){ botonCompartir(true); } }, 450); }
 function botonCompartir(listo){ const b = document.querySelector('[data-cqacc="wa"]'); if (!b) return; b.classList.toggle('prep', !listo); b.setAttribute('aria-busy', !listo); }
 // Bullets: el texto va directo a WhatsApp (en el celular abre la app; en computadora, WhatsApp Web o la app de escritorio)
+// En el análisis de lo que cambió el mensaje lleva el análisis en viñetas; en las demás consultas, el título
+const textoComp = () => R.tipo==='cambios' ? textoBullets(R) : titulo(R)+' — te comparto la imagen.';
 function compartir(){
   if (Q.modo==='b'){ window.open('https://wa.me/?text='+encodeURIComponent(textoBullets(R)), '_blank', 'noopener'); msg('Se abrió WhatsApp con el texto: elige el chat y envía.'); return; }
   const listo = PREP && PREP.k===clavePrep(), menu = !!(navigator.canShare && navigator.share) && matchMedia('(pointer:coarse)').matches;   // celular y tableta: menú del teléfono
   // computadora sin menú de compartir: WhatsApp Web se abre ya (en el clic) y la imagen se descarga en cuanto está lista
-  if (!menu){ window.open('https://wa.me/?text='+encodeURIComponent(titulo(R)+' — te comparto la imagen.'), '_blank', 'noopener');
+  if (!menu){ window.open('https://wa.me/?text='+encodeURIComponent(textoComp()), '_blank', 'noopener');
     const baja = P => { const u = URL.createObjectURL(P.blob); bajar(u, P.file.name); setTimeout(() => URL.revokeObjectURL(u), 2000); msg('Se abrió WhatsApp Web y se descargó la imagen: adjúntala en el chat.'); };
     if (listo) baja(PREP); else { msg('Se abrió WhatsApp Web; preparando la imagen…'); const k = clavePrep();     // la imagen ya se está preparando: se espera a que esté
       (async () => { for (let i=0; i<80 && !(PREP && PREP.k===k); i++) await new Promise(ok => setTimeout(ok, 200)); if (k!==clavePrep()) return;
@@ -1178,8 +1180,8 @@ function compartir(){
   if (!listo){ msg('Preparando la imagen… toca Compartir en un momento.'); prepararImagen(); return; }
   const f = PREP.file;
   if (navigator.canShare({ files:[f] })){
-    navigator.share({ files:[f], title:titulo(R) }).then(() => msg('Listo.'), err => msg(err && err.name==='AbortError' ? '' : 'No se pudo abrir el menú de compartir.')); return; }
-  window.open('https://wa.me/?text='+encodeURIComponent(titulo(R)+' — te comparto la imagen.'), '_blank', 'noopener');
+    navigator.share(R.tipo==='cambios' ? { files:[f], title:titulo(R), text:textoBullets(R) } : { files:[f], title:titulo(R) }).then(() => msg('Listo.'), err => msg(err && err.name==='AbortError' ? '' : 'No se pudo abrir el menú de compartir.')); return; }
+  window.open('https://wa.me/?text='+encodeURIComponent(textoComp()), '_blank', 'noopener');
   const u = URL.createObjectURL(PREP.blob); bajar(u, f.name); setTimeout(() => URL.revokeObjectURL(u), 2000);
   msg('Se abrió WhatsApp Web y se descargó la imagen: adjúntala en el chat.'); }
 function copiar(){ const t = textoBullets(R), ok = () => msg('Texto copiado: pégalo en el chat o en un documento.');
