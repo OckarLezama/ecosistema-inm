@@ -3,7 +3,7 @@
 Las llama robot/convertir.py con las bases ya leídas (B) y regresan textos que van a «Corregir con el área» en la sección Bases.
   1. Renglones repetidos: en las bases de conteos (un renglón = día × lugar × nacionalidad…), dos renglones con las mismas columnas de texto.
   2. Puntos que se quedan en cero: un punto, O.R. o estación que traía datos casi a diario y de pronto pasa 5 días o más sin nada.
-  3. Saltos: un día con más del triple o menos de un tercio de lo normal para ese día de la semana.
+  3. Saltos: un día con más del triple o menos de un tercio de lo normal para ese día de la semana (sin contar los días de descanso de la LFT).
 Solo se revisan los últimos 90 días de cada base (lo que el área todavía puede corregir); lo anterior ya se avisó en su carga."""
 import unicodedata
 
@@ -99,13 +99,32 @@ def huecos(t, col, nombre_col):
     return l
 
 
+def festivos(y):
+    """Días de descanso obligatorio (Ley Federal del Trabajo, art. 74); la misma regla que js/temporadas.js."""
+    def lunes(m, k):
+        d1 = pd.Timestamp(y, m, 1)
+        return d1 + pd.Timedelta(days=(7 - d1.weekday()) % 7 + 7 * (k - 1))
+    l = {pd.Timestamp(y, 1, 1): "Año Nuevo", lunes(2, 1): "Día de la Constitución", lunes(3, 3): "natalicio de Benito Juárez",
+         pd.Timestamp(y, 5, 1): "Día del Trabajo", pd.Timestamp(y, 9, 16): "Día de la Independencia", lunes(11, 3): "Día de la Revolución",
+         pd.Timestamp(y, 12, 25): "Navidad"}
+    if (y - 2024) % 6 == 0:
+        l[pd.Timestamp(y, 10, 1)] = "transmisión del Poder Ejecutivo Federal"
+    return l
+
+
 def saltos(t):
     d = t.groupby("DIA")["v"].sum()
     fin = d.index.max()
     d = d.reindex(pd.date_range(d.index.min(), fin), fill_value=0)
+    fest = {}
+    for y in range(d.index.min().year, fin.year + 1):
+        fest.update(festivos(y))
     l = []
     for dia in d.index[d.index > fin - pd.Timedelta(days=28)]:
+        if dia in fest:                                            # día de descanso: es normal que cambie; no es error del archivo
+            continue
         prev = [d.get(dia - pd.Timedelta(days=7 * i)) for i in range(1, 9)]
+        prev = [p for p, x in zip(prev, [dia - pd.Timedelta(days=7 * i) for i in range(1, 9)]) if x not in fest]   # lo normal, sin días de descanso
         prev = [p for p in prev if p is not None and p > 0]
         if len(prev) < 6:
             continue

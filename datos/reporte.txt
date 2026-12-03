@@ -1,5 +1,5 @@
 IA-NAMI · REPORTE DE CONVERSIÓN
-Generado: 2026-12-03 12:09
+Generado: 2026-12-03 12:41
 Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
 
 == Ingresos  ·  DGCVM INGRESOS 1 dic 26.xlsx, DGCVM INGRESOS 2024-10-01 a 2024-12-31 entregado 2026-10-26.xlsx, DGCVM INGRESOS 2025.xlsx, DGCVM INGRESOS 2026-01-01 a 2026-11-23 entregado 2026-11-24.xlsx, DGCVM INGRESOS 24 nov 26.xlsx, DGCVM INGRESOS 25 nov 26.xlsx, DGCVM INGRESOS 26 nov 26.xlsx, DGCVM INGRESOS 27 nov 26.xlsx, DGCVM INGRESOS 28 nov 26.xlsx, DGCVM INGRESOS 29 nov 26.xlsx, DGCVM INGRESOS 30 nov 26.xlsx  ·  cargado 2026-12-02
@@ -26,21 +26,18 @@ Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
    En «Otras» nacionalidades: 39,152 (3.9%)
    · 10 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: Islas Reunion, Timor-Leste, De las Islas Ultramarinas de Estados Unidos, Islas Marianas.
    · 38,999 renglones son de empleadores, no de personas (se cuentan en el total, sin nacionalidad)
-   · [corregir] Revisar el 16 nov: 342, menos de un tercio de lo normal para ese día de la semana (≈2,052). Puede faltar parte del archivo.
    · 358,011 renglones son de antes del 1 oct 2024 (el más antiguo, del 2024-01-02). No se usan: la plataforma empieza el 1 oct 2024.
    · 99 trámites no marcan ningún documento: 99 terminaron con tarjeta (se cuentan como «Tarjeta sin tipo registrado») y 0 sin tarjeta (se cuentan como «Sin expedición»).
    · [corregir] Entre los trámites concluidos, «Tipo de resolución» dice 32,459 «En proceso» y 0 «Cancelados»; 26,783 de los «En proceso» ya dicen «Con expedición de tarjeta». Se cuentan por «Tipo de conclusión»; confirmar con el área.
    · Columnas nuevas que todavía no se usan: 2026-11-19 00:00:00.
 
-== Rescates  ·  DGCOR RESCATES 1 ene al 2 dic 26 entregado 2026-12-03.xlsx, DGCOR RESCATES consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-12-03
-   55,649 renglones · total 909,056 · del 2024-10-01 al 2026-12-02
+== Rescates  ·  DGCOR RESCATES consolidado 2024-10-01 a 2026-12-02 entregado 2026-12-03.xlsx  ·  cargado 2026-12-03
+   55,648 renglones · total 909,055 · del 2024-10-01 al 2026-12-02
    Días sin datos: 0
    En «Otras» nacionalidades: 16 (0.0%)
    · 2 renglones traen países que no están en el catálogo de la plataforma; se cuentan en «Otras nacionalidades»: REPÚBLICA DE KOSOVO.
-   · [corregir] 1 renglones repetidos (mismo día, O.R. y nacionalidad)
-   · 157,011 rescatados sin destino registrado (ni estación ni DIF)
+   · 157,010 rescatados sin destino registrado (ni estación ni DIF)
    · [corregir] Revisar el 2 dic: 615, 4 veces lo normal para ese día de la semana (≈141). Si no hubo un hecho que lo explique, puede ser doble captura.
-   · DGCOR RESCATES consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx es una entrega anterior: sus 327 días del periodo que cubre DGCOR RESCATES 1 ene al 2 dic 26 entregado 2026-12-03.xlsx se tomaron de ese archivo. No se suma nada dos veces.
 
 == Presentados  ·  DGCVM PRESENTADOS 1 dic 26.xlsx, DGCVM PRESENTADOS 24 nov 26.xlsx, DGCVM PRESENTADOS 25 nov 26.xlsx, DGCVM PRESENTADOS 26 nov 26.xlsx, DGCVM PRESENTADOS 27 nov 26.xlsx, DGCVM PRESENTADOS 28 nov 26.xlsx, DGCVM PRESENTADOS 29 nov 26.xlsx, DGCVM PRESENTADOS 30 nov 26.xlsx, DGCVM PRESENTADOS consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-12-02
    35,638 renglones · total 155,925 · del 2024-10-01 al 2026-12-01
@@ -48,7 +45,6 @@ Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
    En «Otras» nacionalidades: 2 (0.0%)
    · Estación Migratoria Janos (estación cerrada): sin registros del 21 al 25 sep. Solo para seguimiento; no es un error del archivo.
    · Estación Migratoria Los Cabos (estación cerrada): sin registros del 4 al 16 nov. Solo para seguimiento; no es un error del archivo.
-   · [corregir] Revisar el 16 nov: 31, menos de un tercio de lo normal para ese día de la semana (≈110). Puede faltar parte del archivo.
 
 == Canalizados NNA  ·  DGCVM CANALIZADOS_NNA 1 dic 26.xlsx, DGCVM CANALIZADOS_NNA 24 nov 26.xlsx, DGCVM CANALIZADOS_NNA 25 nov 26.xlsx, DGCVM CANALIZADOS_NNA 26 nov 26.xlsx, DGCVM CANALIZADOS_NNA 27 al 29 nov 26.xlsx, DGCVM CANALIZADOS_NNA 30 nov 26.xlsx, DGCVM CANALIZADOS_NNA consolidado 2024-10-01 a 2026-11-23 entregado 2026-11-24.xlsx  ·  cargado 2026-12-02
    42,404 renglones · total 42,404 · del 2024-10-01 al 2026-12-01
@@ -76,7 +72,6 @@ Periodo de las bases: 2024-10-01 a 2026-12-02 (793 días)
 == Repatriados  ·  DGPMV REPATRIADOS consolidado 2024-10-01 a 2026-12-01 entregado 2026-12-03.xlsx  ·  cargado 2026-12-03
    8,140 renglones · total 396,978 · del 2024-10-01 al 2026-12-01
    Días sin datos: 1 → 2026-12-02
-   · [corregir] Revisar el 16 nov: 30, menos de un tercio de lo normal para ese día de la semana (≈702). Puede faltar parte del archivo.
 
 == Documentos vigentes por estado  ·  DGRAM Extranjerios_DocVigente_Estados 2026-12-01.xlsx  ·  cargado 2026-12-01
 
