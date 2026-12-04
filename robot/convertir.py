@@ -250,8 +250,28 @@ def preparar(clave, t, col_nat="NACIONALIDAD"):
     return t[t["DIA"].notna() & (t["s"] >= 0)].copy()
 
 
+def or_de_punto(clave, t, col="PUNTO DE INTERNACION"):
+    """Un punto siempre pertenece a la misma O.R. Si unos renglones lo traen en otra (p. ej. el aeropuerto de Tampico en Baja California),
+    se cuentan en la O.R. donde casi siempre viene (95 % o más de sus renglones) y se pide corregir."""
+    p = t[col].map(norm)
+    cuenta = t.groupby([p, "s"]).size()
+    tot = cuenta.groupby(level=0).sum()
+    top = cuenta.groupby(level=0).idxmax().map(lambda x: x[1])
+    share = cuenta.groupby(level=0).max() / tot
+    buena = top[(share >= .95) & (tot >= 20)]
+    esperado = p.map(buena)
+    mal = esperado.notna() & (t["s"] != esperado)
+    if mal.any():
+        for punto, g in t[mal].groupby(p[mal]):
+            d = fecha(g["DIA"]) if "DIA" in g else None
+            corregir(clave, f"{len(g):,} renglones de «{g[col].iloc[0]}» vienen con O.R. {', '.join(sorted(g['O.R.'].astype(str).str.strip().unique()))}"
+                            f"{f' (del {d.min():%d/%m/%Y} al {d.max():%d/%m/%Y})' if d is not None else ''}; se cuentan en {C.ESTADOS[int(buena[punto])]}, donde siempre viene.")
+        t.loc[mal, "s"] = esperado[mal].astype(int)
+    return t
+
+
 def cargar_ing(t):
-    t = preparar("ing", t)
+    t = or_de_punto("ing", preparar("ing", t))
     t["v"] = entero(t["TOTAL"])
     t["via"] = t["TIPO"].map(lambda x: {"AER": 0, "TER": 1, "MAR": 2}.get(norm(x)[:3], 0))
     t["punto"] = t["PUNTO DE INTERNACION"].map(norm)
@@ -259,7 +279,7 @@ def cargar_ing(t):
 
 
 def cargar_seg(t):
-    t = preparar("seg", t)
+    t = or_de_punto("seg", preparar("seg", t))
     t["v"] = entero(t["TOTAL"])
     t["det"] = t["DETERMINACION"].map(lambda x: 1 if norm(x).startswith("RECH") else 0)
     t["punto"] = t["PUNTO DE INTERNACION"].map(norm)

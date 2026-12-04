@@ -232,6 +232,7 @@ ESTACIONES_CERRADAS = {'Estación Migratoria Los Cabos', 'Estación Migratoria J
 # Dejan de pedirse como corrección y quedan como nota.
 SALTOS_CONFIRMADOS = {
     ('resc', '2026-12-02'): 'DGCOR confirmó que es correcto: evento de rescate masivo en Puebla; en Chiapas, rescates de la caravana',
+    ('pres', '2026-12-02'): 'Coincide con el evento de rescate masivo en Puebla y los rescates de la caravana en Chiapas que DGCOR confirmó (Puebla 235, Chiapas 159)',
 }
 
 # estación o estancia: (longitud, latitud)
