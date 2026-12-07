@@ -11,7 +11,8 @@ const CASOS = ['per=shein&cmp=30', 'per=shein&cmp=sem', 'per=shein&cmp=90', 'per
     if(u.startsWith('file://')) return r.continue(); return r.abort(); });
   for (const c of CASOS){
     await p.goto('file://'+dir+'/index.html?'+c); await p.waitForTimeout(1800);
-    if (!(await p.$('[data-analizar]')) || !(await p.isVisible('[data-analizar]'))){ console.log('sin   '+c.padEnd(42)+'sin ícono: el periodo no llega al último día o no tiene con qué compararse'); continue; }
+    if (!(await p.$('[data-analizar]')) || !(await p.isVisible('[data-analizar]')) || !(await p.evaluate(() => { const r = document.querySelector('[data-analizar]').getBoundingClientRect(); return r.right>0 && r.left<innerWidth; }))){   // periodo pasado: «Lo que cambió» queda oculto
+       console.log('sin   '+c.padEnd(42)+'sin ícono: el periodo no llega al último día o no tiene con qué compararse'); continue; }
     await p.click('[data-analizar]'); await p.waitForSelector('#cq-hw .t-cambios', {timeout:120000}); await p.waitForTimeout(300);
     const r = await p.evaluate(() => { const h = document.querySelector('#cq-hw .cq-hoja'), filas = h.querySelectorAll('.cmb-r');
       return { tit:h.querySelector('.cq-tit').innerText, n:filas.length, sin:[...filas].filter(f => !f.querySelector('.cmb-tag')).length, over:h.scrollHeight-h.clientHeight, boton:document.querySelector('#cq-ir span').textContent }; });
