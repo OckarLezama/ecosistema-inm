@@ -647,7 +647,7 @@ def caravanas(tabla):
     vacio = lambda v: "" if pd.isna(v) else " ".join(str(v).split())
     lista, sin_ubicar = [], set()
     for _, r in t.sort_values("INICIO").iterrows():
-        salida, disol = vacio(r.get("LUGAR DE SALIDA")), vacio(r.get("LUGAR DE DISOLUCION"))
+        salida, disol = vacio(r.get("LUGAR DE SALIDA", r.get("LUGAR DE SALIDA EN MEXICO"))), vacio(r.get("LUGAR DE DISOLUCION"))   # dic 2026: «LUGAR DE SALIDA EN MÉXICO»
         if disol.upper() in ("ACTIVA", "EN CURSO", "EN TRANSITO", "EN TRÁNSITO", "VIGENTE"):   # la caravana sigue en marcha: no tiene lugar de disolución
             disol = ""
         sx, dx = ubicar(salida) if salida else None, ubicar(disol) if disol else None
