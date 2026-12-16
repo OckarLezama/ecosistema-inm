@@ -40,7 +40,11 @@ RENOMBRES = [("FECHA", "DIA", {"LOCATION", "CIUDAD EEUU", "TOTAL"}),            
            ("PAISES Y TERRITORIOS", "NACIONALIDAD", {"TOTAL GENERAL"}),                       # DGRAM documentos vigentes por país, nov 2026
            ("PUNTO", "PUNTO DE INTERNACION", {"DETERMINACION", "NACIONALIDAD", "TOTAL"}),     # DGCVM segunda revisión, dic 2026
            ("ENTIDADES FEDERATIVAS", "O.R.", {"TOTAL", "GUATEMALA"}),
-           ("LUGAR DE SALIDA EN MEXICO", "LUGAR DE SALIDA", {"NOMBRE", "INICIO", "PERSONAS"})]  # Integración caravanas, dic 2026 (agrega LUGAR DE CREACION EN MEXICO)                        # DGRAM documentos vigentes estado × país, 10 nov 2026                       # DGRAM documentos vigentes por país, nov 2026
+           ("LUGAR DE SALIDA EN MEXICO", "LUGAR DE SALIDA", {"NOMBRE", "INICIO", "PERSONAS"}),
+           ("PAIS", "NACIONALIDAD", {"REINCIDENTES", "TOTAL"}),                               # DGCOR rescates, 14 dic 2026 (encabezados cortos)
+           ("1RA", "1RA VEZ", {"REINCIDENTES", "TOTAL"}),
+           ("EM", "PRESENTADOS EN ESTACIONES MIGRATORIAS", {"REINCIDENTES", "TOTAL"}),
+           ("CANALIZADOS", "CANALIZADOS AL DIF", {"REINCIDENTES", "TOTAL"})]  # Integración caravanas, dic 2026 (agrega LUGAR DE CREACION EN MEXICO)                        # DGRAM documentos vigentes estado × país, 10 nov 2026                       # DGRAM documentos vigentes por país, nov 2026
 AVISOS = {}          # nombre de la base → observaciones (sin repetir)
 PERIODOS = {}        # nombre de la base → {desde, hasta, archivo, filas}: lo que lee cada robot fuera de datos.js (página Bases)
 
